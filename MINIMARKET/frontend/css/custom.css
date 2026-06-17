@@ -1,0 +1,1154 @@
+/* ========================================= */
+/* 1. Estilos Únicos para el Menú Flotante */
+/* ========================================= */
+
+/* El menú ahora usa fixed-top directamente en el nav */
+.custom-navbar {
+    background-color: #ffffff;
+    border-bottom: 3px solid #002244;
+    /* Línea de color primario en la parte inferior */
+}
+
+/* Estilo del Logo */
+.custom-logo-link {
+    color: #002244 !important;
+    font-family: sans-serif;
+}
+
+.custom-logo-icon {
+    font-size: 1.5rem;
+    color: #003366;
+}
+
+/* Estilos para los botones del menú */
+.custom-btn-login {
+    background-color: #f8f9fa;
+    color: #002244;
+    border: 1px solid #002244;
+    transition: all 0.3s ease;
+}
+
+.custom-btn-login:hover {
+    background-color: #002244;
+    color: white;
+}
+
+.custom-btn-register {
+    background-color: #003366;
+    color: white;
+    border: 1px solid #003366;
+    transition: all 0.3s ease;
+}
+
+.custom-btn-register:hover {
+    background-color: #002244;
+    color: white;
+}
+
+/* Estilo para el botón de la lupa en el navbar */
+.custom-btn-search {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    color: #6c757d;
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s;
+}
+
+.custom-btn-search:hover {
+    color: #002244;
+    border-color: #002244;
+    background-color: #e9ecef;
+}
+
+
+/* ========================================= */
+/* 2. Estilos para el Catálogo de Productos */
+/* ========================================= */
+
+.product-card {
+    border-radius: 0.75rem !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-img-placeholder {
+    height: 180px;
+    overflow: hidden;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    position: relative;
+}
+
+.custom-oferta-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0 0.75rem 0 0.75rem;
+    font-size: 0.9rem;
+}
+
+.card-price {
+    color: #003366;
+    font-size: 1.25rem;
+}
+
+/* Estilos para Búsqueda de Catálogo Visible */
+.custom-catalog-search {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #dee2e6;
+}
+
+.custom-catalog-search .input-group-text {
+    border-right: none !important;
+    color: #6c757d;
+}
+
+.custom-catalog-search .form-control {
+    border-left: none !important;
+}
+
+/* ========================================= */
+/* 3. Estilos de Modales (Login/Registro) */
+/* ========================================= */
+.custom-modal-title {
+    color: #333;
+    font-weight: bold;
+}
+
+.custom-input {
+    border-radius: 0.5rem;
+}
+
+/* Modal de Login */
+.custom-login-dialog .modal-content {
+    border-radius: 1.5rem;
+    padding: 1rem;
+    position: relative;
+}
+
+.custom-close-button-top {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1;
+}
+
+.custom-btn-login-purple {
+    background-color: #e8590c;
+    border-color: #e8590c;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.custom-btn-login-purple:hover {
+    background-color: #d64b00;
+    border-color: #d64b00;
+}
+
+.custom-modal-icon-group {
+    font-size: 1.5rem;
+}
+
+.custom-modal-icon-part1 {
+    color: #003366;
+}
+
+.custom-modal-icon-part2 {
+    color: #ffc107;
+}
+
+.custom-modal-icon-part3 {
+    color: #002244;
+}
+
+.custom-input-group-text {
+    background-color: #f8f9fa;
+    cursor: pointer;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* ========================================= */
+/* 3.1. Estilos Específicos para el Modal de Búsqueda (GRANDE) */
+/* ========================================= */
+
+.custom-search-modal .custom-search-dialog-xl {
+    max-width: 800px;
+    margin-top: 10vh;
+}
+
+.custom-search-content {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: none;
+    height: 70vh;
+}
+
+.custom-search-input-group {
+    border-bottom: none !important;
+}
+
+.custom-search-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #6c757d;
+    padding-left: 20px;
+}
+
+.custom-search-input {
+    border: none;
+    box-shadow: none !important;
+    font-size: 1.2rem;
+    height: 60px;
+    padding-left: 0;
+}
+
+.custom-search-close {
+    background: none;
+    opacity: 1;
+    margin: auto 15px;
+    font-size: 1.2rem;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.custom-search-results {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+    padding: 0;
+    margin-top: -1px;
+}
+
+.search-result-item {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+    color: #002244;
+    cursor: pointer;
+}
+
+
+/* ========================================= */
+/* 4. Pie de Página */
+/* ========================================= */
+.custom-footer {
+    background-color: #f8f9fa;
+}
+
+
+/* ========================================= */
+/* 5. Media Queries para Responsividad */
+/* ========================================= */
+
+/* Ajuste: Solo es la altura del menú principal (~56px) */
+.custom-main-content {
+    padding-top: 90px !important;
+}
+
+@media (max-width: 991.98px) {
+    .product-img-placeholder {
+        height: 160px;
+    }
+
+    .custom-main-content {
+        padding-top: 100px !important;
+        /* Espacio para el menú colapsado */
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-img-placeholder {
+        height: 150px;
+    }
+
+    .custom-search-modal .custom-search-dialog-xl {
+        margin-top: 0;
+        min-height: 100vh;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .custom-search-content {
+        height: 100vh;
+        border-radius: 0;
+    }
+}
+
+
+
+
+
+/* ========================================= */
+/* 6. Estilos para el Panel de Administrador */
+/* ========================================= */
+
+/* Badge de Iniciales en el Menú Admin */
+.custom-initials-badge {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Ajuste del padding para el contenido del Dashboard (Navbar oscura es más alta) */
+body .custom-main-content {
+    /* La navbar Admin es más gruesa. Ajustar el padding. */
+    padding-top: 85px !important;
+}
+
+@media (max-width: 991.98px) {
+    body .custom-main-content {
+        padding-top: 100px !important;
+    }
+}
+
+/* =================================================== */
+/* Estilos para el Alert de Error Fijo/Flotante (Login) */
+/* =================================================== */
+
+.custom-alert-fixed {
+    /* Fija el elemento en relación a la ventana del navegador */
+    position: fixed;
+
+    /* Mueve el contenedor hacia abajo para que quede debajo de la navbar fija */
+    top: 80px;
+
+    /* Centra horizontalmente el contenedor */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Asegura que el alert esté por encima de todos los demás elementos (incluida la navbar) */
+    z-index: 1060;
+
+    /* Define un ancho máximo para que no ocupe toda la pantalla en monitores grandes */
+    max-width: 450px;
+    width: 90%;
+
+    /* Añade una ligera sombra para darle un efecto "flotante" */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+}
+
+/* Ajuste para que el alert dentro del contenedor no tenga margen extra */
+.custom-alert-fixed .alert {
+    margin: 0;
+}
+
+/* =================================================== */
+/* Estilos para el Alert de Error/Éxito Fijo/Flotante */
+/* =================================================== */
+
+.custom-alert-fixed {
+    /* Fija el elemento en relación a la ventana del navegador */
+    position: fixed;
+
+    /* Mueve el contenedor hacia abajo para que quede debajo de la navbar fija */
+    top: 80px;
+    /* Ajusta según la altura de tu navbar */
+
+    /* Centra horizontalmente el contenedor */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Asegura que el alert esté por encima de todos los demás elementos */
+    z-index: 1060;
+
+    /* Define un ancho máximo para que no ocupe toda la pantalla en monitores grandes */
+    max-width: 450px;
+    width: 90%;
+
+    /* Añade una ligera sombra para darle un efecto "flotante" */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+}
+
+.custom-alert-fixed .alert {
+    margin: 0;
+}
+
+/* =========================================
+   CARRUSEL ROLLER (index.html)
+   ========================================= */
+
+.custom-roller-img-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.custom-roller-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.custom-roller-card {
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.custom-roller-card:hover .custom-roller-img-container {
+    transform: scale(1.05);
+}
+
+.custom-roller-control {
+    width: 5%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 50%, 50%;
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+
+/* =========================================
+   IMAGEN CON ZOOM (detalle_producto.html)
+   ========================================= */
+
+.zoom-container {
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 1px solid #ccc;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-img {
+    transition: transform 0.3s ease-in-out;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.zoom-container:hover .zoom-img {
+    transform: scale(1.5);
+}
+
+
+/* =========================================
+   DETALLE INFO (detalle_producto.html)
+   ========================================= */
+
+.detail-info h5 {
+    color: var(--bs-primary);
+    font-weight: bold;
+}
+
+.detail-info .lead {
+    font-weight: 500;
+}
+
+
+/* =========================================
+   CONTENEDOR IMAGEN CATÁLOGO (index.html)
+   ========================================= */
+
+.product-img-container {
+    position: relative;
+    padding-bottom: 75%;
+    height: 0;
+    overflow: hidden;
+    display: block;
+    background-color: #f8f9fa;
+}
+
+.product-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+
+/* =========================================
+   BUSCADOR MODAL (index.html)
+   ========================================= */
+
+.custom-search-results {
+    background-color: #fff;
+    max-height: 400px;
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+}
+
+.custom-search-results .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    cursor: pointer;
+}
+
+.custom-search-results .list-group-item:hover {
+    background-color: #f8f9fa;
+    color: #000;
+}
+
+.custom-search-input {
+    border: none;
+    box-shadow: none !important;
+    font-size: 1.1rem;
+}
+
+/* =====================================================
+   ADICIÓN A custom.css
+   Pega este bloque al final de frontend/css/custom.css
+   ===================================================== */
+
+/* =========================================
+   CARRUSEL ROLLER (index.html)
+   ========================================= */
+
+.custom-roller-img-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.custom-roller-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.custom-roller-card {
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.custom-roller-card:hover .custom-roller-img-container {
+    transform: scale(1.05);
+}
+
+.custom-roller-control {
+    width: 5%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 50%, 50%;
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+
+/* =========================================
+   IMAGEN CON ZOOM (detalle_producto.html)
+   ========================================= */
+
+.zoom-container {
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 1px solid #ccc;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-img {
+    transition: transform 0.3s ease-in-out;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.zoom-container:hover .zoom-img {
+    transform: scale(1.5);
+}
+
+
+/* =========================================
+   DETALLE INFO (detalle_producto.html)
+   ========================================= */
+
+.detail-info h5 {
+    color: var(--bs-primary);
+    font-weight: bold;
+}
+
+.detail-info .lead {
+    font-weight: 500;
+}
+
+
+/* =========================================
+   CONTENEDOR IMAGEN CATÁLOGO (index.html)
+   ========================================= */
+
+.product-img-container {
+    position: relative;
+    padding-bottom: 75%;
+    height: 0;
+    overflow: hidden;
+    display: block;
+    background-color: #f8f9fa;
+}
+
+.product-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* ============================================================
+   ADICIONES AL CUSTOM.CSS — Panel Administrador
+   Migrado de los estilos inline de:
+   nueva_venta.php, ventas.php, ventas_directas.php,
+   Reservas_*.php, detalle_reserva.php, gestionar_lotes.php,
+   dashboard.php
+   ============================================================ */
+
+/* --- TABLAS ADMIN --- */
+.table-header-custom {
+    background-color: #ffe8d6;
+    color: #000;
+    font-weight: bold;
+}
+
+.card-custom {
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, .05);
+    border-radius: 10px;
+}
+
+/* --- RESERVAS --- */
+/* Fila resaltada cuando tiene fecha tentativa */
+.fila-tentativa {
+    background-color: #fff3cd !important;
+}
+
+/* Tiempo restante para recoger */
+.time-remaining {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #e8590c;
+    display: block;
+}
+
+.time-critical {
+    color: #003366;
+}
+
+/* --- VENTAS / LOTES --- */
+.img-mini {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+/* Inputs del carrito de venta */
+.input-qty {
+    width: 70px;
+    text-align: center;
+}
+
+.input-desc {
+    width: 80px;
+    text-align: right;
+}
+
+/* Header de cards con fondo azul claro */
+.bg-header-blue {
+    background-color: #ffe8d6;
+    color: #002244;
+}
+
+/* --- DASHBOARD --- */
+.admin-header {
+    background: linear-gradient(135deg, #002244 0%, #d64b00 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+}
+
+.card-dashboard {
+    border: none;
+    border-radius: 12px;
+    transition: transform .3s ease, box-shadow .3s ease;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .05);
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+    border-left: 5px solid #002244;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.bg-light-blue {
+    background-color: #ffe8d6;
+    color: #002244;
+}
+
+.bg-light-green {
+    background-color: #ffe8d6;
+    color: #e8590c;
+}
+
+.bg-light-yellow {
+    background-color: #fff3cd;
+    color: #ffc107;
+}
+
+.bg-light-red {
+    background-color: #f8d7da;
+    color: #003366;
+}
+
+/* --- LOTES --- */
+/* Fila crítica (vence pronto o vencido) */
+tr.lote-critico td {
+    background-color: #f8d7da !important;
+}
+
+/* Stock calculado en tiempo real */
+#stock-calculado {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #002244;
+}
+
+/* --- PERFIL MODAL (admin) --- */
+.custom-initials-badge {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    border-radius: 50%;
+}
+
+/* ========================================= */
+/* 7. Dashboard — Sección Manual / Guía      */
+/* ========================================= */
+
+/* Panel lateral "Guía del Administrador" */
+.manual-section {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+}
+
+/* Accordion del manual: quitar fondo y borde por defecto de Bootstrap */
+.manual-section .accordion-item {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.manual-section .accordion-item:last-child {
+    border-bottom: none;
+}
+
+.manual-section .accordion-button {
+    background-color: transparent;
+    box-shadow: none;
+    font-weight: 700;
+    color: #212529;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.manual-section .accordion-button:not(.collapsed) {
+    color: #002244;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.manual-section .accordion-button::after {
+    filter: none;
+}
+
+.manual-section .accordion-body {
+    padding-left: 0;
+    padding-right: 0;
+    color: #6c757d;
+    font-size: .875rem;
+}
+
+/* ============================================================
+   NUEVO: Estilos específicos para la Tabla de Gestión de Usuarios 
+   (Azul vivo, badges redondeados y tipografía limpia)
+   ============================================================ */
+
+/* Cabecera con Azul Vivo (#002244) y texto blanco */
+.table-header-live-blue {
+    background-color: #002244 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.table-header-live-blue th {
+    background-color: #002244 !important;
+    color: #ffffff !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem;
+}
+
+/* Tipografía de celdas y filas */
+.table-user-row {
+    font-size: 0.95rem;
+}
+
+.table-user-row .user-username {
+    font-weight: 700;
+    color: #000000;
+}
+
+.table-user-row .user-fullname {
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Badge de Rol Actual estilo Cápsula Redondeada (Píldora) */
+.badge-role-admin {
+    background-color: #002244 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50rem !important;
+    /* Totalmente redondeado */
+    font-size: 0.8rem;
+    display: inline-block;
+    border: none;
+}
+
+/* Contenedor e Ícono de usuario en la tabla */
+.user-avatar-container {
+    width: 36px;
+    height: 36px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar-container i {
+    color: #002244;
+    font-size: 1rem;
+}
+
+/* Estilo para el Badge de "Nunca" en Último Acceso */
+.badge-never {
+    background-color: #f8f9fa;
+    color: #212529;
+    border: 1px solid #dee2e6;
+    padding: 0.25rem 0.75rem;
+    font-weight: 600;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+}
+
+
+/* ============================================ */
+/* 8. Reservas — clases específicas por vista   */
+/* ============================================ */
+
+/* Tiempo vencido (Reservas Vencidas) */
+.time-expired {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #003366;
+    display: block;
+}
+
+/* Input pequeño de cantidad en detalle de reserva */
+.input-xs {
+    width: 75px;
+    text-align: center;
+}
+
+/* Texto de motivo de cancelación */
+.text-motivo {
+    font-size: .85rem;
+    font-style: italic;
+    color: #6c757d;
+}
+
+/* Monto tachado en reservas canceladas */
+.monto-perdido {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* Badges de estado en detalle de reserva */
+.badge-estado-activa {
+    background-color: #e8590c;
+}
+
+.badge-estado-atendida {
+    background-color: #002244;
+}
+
+.badge-estado-cancelada {
+    background-color: #6c757d;
+}
+
+.badge-estado-vencida {
+    background-color: #003366;
+}
+
+/* Cabecera thead para Reservas Vencidas (fondo rojizo) */
+.table-header-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    font-weight: bold;
+}
+
+/* Cabecera thead para Reservas Canceladas (fondo gris) */
+.table-header-muted {
+    background-color: #f2f2f2;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+
+/* ============================================ */
+/* 9. Vistas Cliente — clases específicas       */
+/* ============================================ */
+
+/* Navbar del cliente (reutiliza custom-navbar pero con íconos del cliente) */
+.cliente-menu-link {
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+.cliente-menu-link.active {
+    color: #002244 !important;
+    font-weight: 700;
+    border-bottom: 2px solid #002244;
+}
+
+/* Card de resumen (perfil, total reserva) */
+.card-resumen {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+}
+
+/* Badge de estado en tablas del cliente */
+.badge-activa {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-atendida {
+    background-color: #e8590c;
+}
+
+.badge-cancelada {
+    background-color: #003366;
+}
+
+.badge-vencida {
+    background-color: #6c757d;
+}
+
+/* Número de compra resaltado */
+.num-compra {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e8590c;
+}
+
+/* Input del control de cantidad en reservas.html */
+.input-cantidad-reserva {
+    width: 80px;
+    text-align: center;
+    margin: auto;
+}
+
+/* Imagen pequeña en ver_compra.html */
+.img-producto-sm {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #fff;
+}
+
+/* Panel lateral sticky (resumen de reserva) */
+.panel-resumen-sticky {
+    position: sticky;
+    top: 82px;
+}
+
+/* =========================================
+   ADMIN — Tabla Productos
+   ========================================= */
+
+.img-prod-table {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #f8f9fa;
+    padding: 2px;
+}
+
+/* Badge circular de stock (igual al screenshot) */
+.badge-stock {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.badge-stock-active {
+    background-color: #e8590c;
+    color: #fff;
+}
+
+.badge-stock-zero {
+    background-color: #003366;
+    color: #fff;
+}
+
+/* =========================================
+   ADMIN — Tabla Categorías
+   ========================================= */
+.badge-cat-activo {
+    background-color: #ffe8d6;
+    color: #0a3622;
+    border: 1px solid #a3cfbb;
+    font-size: .8rem;
+    padding: .35rem .8rem;
+    border-radius: 50rem;
+}
+
+.badge-cat-inactivo {
+    background-color: #e2e3e5;
+    color: #41464b;
+    border: 1px solid #c4c8cb;
+    font-size: .8rem;
+    padding: .35rem .8rem;
+    border-radius: 50rem;
+}
+
+/* =========================================
+   ADMIN — Tabla Roles
+   ========================================= */
+.badge-rol-id {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #9eeaf9;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .35rem .7rem;
+    border-radius: .375rem;
+}
+
+/* =========================================
+   ADMIN — Tabla Usuarios: badge rol píldora
+   ========================================= */
+.badge-role-pill {
+    font-weight: 600;
+    padding: .4rem 1.1rem;
+    border-radius: 50rem;
+    font-size: .8rem;
+    letter-spacing: .02em;
+}
+
+/* =========================================
+   OVERRIDE BOOTSTRAP PRIMARY COLOR
+   ========================================= */
+.bg-primary {
+    background-color: #e8590c !important;
+}
+
+.text-primary {
+    color: #e8590c !important;
+}
+
+.btn-primary {
+    background-color: #e8590c !important;
+    border-color: #e8590c !important;
+}
+
+.btn-primary:hover {
+    background-color: #d64b00 !important;
+    border-color: #d64b00 !important;
+}
+
+.border-primary {
+    border-color: #e8590c !important;
+}

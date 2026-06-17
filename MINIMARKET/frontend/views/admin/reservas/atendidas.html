@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas Atendidas | Minimarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../css/custom.css">
+
+    <style>
+        /* Ajuste personalizado para reemplazar el negro de las cabeceras de tablas por un azul minimarket combinado */
+        .table thead.table-dark,
+        .table thead,
+        thead {
+            background-color: #1e3a8a !important;
+            /* Azul marino elegante */
+            color: #ffffff !important;
+        }
+
+        /* Garantizar que los títulos de la tabla en tu vista de usuarios no usen fondo negro */
+        .bg-dark,
+        .text-bg-dark {
+            background-color: #1e3a8a !important;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed bg-light">
+
+    <div class="wrapper"> 
+
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light border-bottom shadow-sm">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-secondary" data-widget="pushmenu" href="#" role="button"><i
+                            class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block">
+                    <a href="../dashboard.html" class="nav-link fw-semibold text-muted">Inicio</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item dropdown user-menu">
+                    <a href="#"
+                        class="nav-link dropdown-toggle d-flex align-items-center gap-2 py-1 px-2 border rounded bg-light"
+                        data-bs-toggle="dropdown">
+                        <span id="nav-avatar"
+                            class="bg-warning text-dark fw-bold d-flex align-items-center justify-content-center rounded-circle"
+                            style="width: 30px; height: 30px; font-size: 0.85rem;"></span>
+                        <span id="nav-usuario" class="d-none d-lg-inline fw-semibold text-dark small"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end shadow border-0">
+                        <li
+                            class="user-header bg-warning d-flex flex-column align-items-center justify-content-center p-3 rounded-top">
+                            <div class="bg-white text-dark fw-bold rounded-circle d-flex align-items-center justify-content-center mb-2 shadow-sm"
+                                style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <p class="text-dark mb-0 fw-bold" id="nav-nombre-full" style="font-size: 1rem;"></p>
+                            <small class="text-dark opacity-75">Administrador del Sistema</small>
+                        </li>
+                        <li class="user-footer bg-white p-2 d-flex justify-content-end">
+                            <a href="#" class="btn btn-outline-danger btn-sm fw-bold w-100" onclick="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <aside class="main-sidebar sidebar-light-warning elevation-2 bg-white">
+            <a href="../dashboard.html"
+                class="brand-link border-bottom text-decoration-none d-flex align-items-center px-3"
+                style="background-color: #fafafa;">
+                <i class="bi bi-gear-fill text-warning fs-4 me-2"></i>
+                <span class="brand-text fw-bold text-dark" style="font-size: 1.1rem; letter-spacing: 0.5px;">MINIMARKET
+                    BELÉN</span>
+            </a>
+
+            <div class="sidebar px-2 mt-3">
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview"
+                        role="menu" data-accordion="false">
+
+                        <li class="nav-item">
+                            <a href="../dashboard.html" class="nav-link active bg-warning text-dark fw-semibold">
+                                <i class="nav-icon fas fa-tachometer-alt me-2"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-box me-2"></i>
+                                <p>Productos <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="../productos/formulario.html" class="nav-link text-muted">
+                                        <i class="bi bi-plus-circle me-2 text-primary"></i>
+                                        <p>Registrar Producto</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../productos/listar.html" class="nav-link text-muted">
+                                        <i class="bi bi-list-ul me-2 text-primary"></i>
+                                        <p>Ver Productos</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../lotes/listar.html" class="nav-link text-muted">
+                                        <i class="bi bi-layers me-2 text-secondary"></i>
+                                        <p>Ver Lotes</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../lotes/gestionar.html" class="nav-link text-muted">
+                                        <i class="bi bi-plus-square me-2 text-secondary"></i>
+                                        <p>Gestionar Lotes</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item menu-open">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-calendar-check me-2"></i>
+                                <p>Reservas <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../reservas/activas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-success" style="font-size:.5rem;"></i>
+                                        <p>Activas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/atendidas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-primary" style="font-size:.5rem;"></i>
+                                        <p>Atendidas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/canceladas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-danger" style="font-size:.5rem;"></i>
+                                        <p>Canceladas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/vencidas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-secondary" style="font-size:.5rem;"></i>
+                                        <p>Vencidas</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-shopping-cart me-2"></i>
+                                <p>Ventas <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../ventas/lista.html" class="nav-link text-muted"><i
+                                            class="bi bi-list-check me-2 text-primary"></i>
+                                        <p>Todas las Ventas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/directas.html" class="nav-link text-muted"><i
+                                            class="bi bi-shop me-2 text-success"></i>
+                                        <p>Ventas Directas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/nueva.html" class="nav-link text-muted"><i
+                                            class="bi bi-plus-circle me-2 text-warning"></i>
+                                        <p>Nueva Venta</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/reporte.html" class="nav-link text-muted"><i
+                                            class="bi bi-file-earmark-bar-graph me-2 text-danger"></i>
+                                        <p>Reporte</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="../categorias/listar.html" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-tags me-2"></i>
+                                <p>Categorías</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-users me-2"></i>
+                                <p>Usuarios <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../usuarios/formulario.html" class="nav-link text-muted"><i
+                                            class="bi bi-person-plus me-2 text-primary"></i>
+                                        <p>Registrar Usuario</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../usuarios/listar.html" class="nav-link text-muted"><i
+                                            class="bi bi-people me-2 text-primary"></i>
+                                        <p>Ver Usuarios</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../roles/formulario.html" class="nav-link text-muted"><i
+                                            class="bi bi-shield-plus me-2 text-secondary"></i>
+                                        <p>Registrar Rol</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../roles/listar.html" class="nav-link text-muted"><i
+                                            class="bi bi-shield me-2 text-secondary"></i>
+                                        <p>Ver Roles</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="content-wrapper bg-light">
+            <div class="content pt-4 px-4">
+                <div class="container-fluid">
+
+                    <div id="alert-container"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fw-bold text-success mb-1">
+                                <i class="bi bi-check-all me-2"></i>Reservas Atendidas
+                            </h2>
+                            <p class="text-muted mb-0">Historial de reservas completadas exitosamente como ventas.</p>
+                        </div>
+                        <a href="activas.html" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-list-check me-1"></i>Ver Activas
+                        </a>
+                    </div>
+
+                    <div class="card shadow border-0 p-4 bg-white">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-header-custom">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cliente</th>
+                                        <th>Fecha Reserva</th>
+                                        <th>Fecha Venta (Cierre)</th>
+                                        <th>Total</th>
+                                        <th class="text-center">Estado</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-reservas">
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5">
+                                            <span class="spinner-border spinner-border-sm text-primary me-2"></span>Cargando...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    
+    <script src="../../../js/api.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/reservas.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('api_token');
+            const rol = (sessionStorage.getItem('rol') || '').toLowerCase();
+            if (!token || (rol !== 'administrador' && rol !== 'empleado')) {
+                window.location.href = '../../login.html'; return;
+            }
+            const nombre = sessionStorage.getItem('nombre_completo') || '';
+            const usuario = sessionStorage.getItem('usuario') || '';
+            document.getElementById('nav-avatar').textContent = nombre.charAt(0).toUpperCase();
+            document.getElementById('nav-usuario').textContent = usuario;
+            document.getElementById('nav-nombre-full').textContent = nombre;
+
+            cargarAtendidas();
+        });
+
+        async function cargarAtendidas() {
+            const tbody = document.getElementById('tbody-reservas');
+            try {
+                const res = await api.get('/reservas/atendidas');
+                const reservas = res.data || [];
+
+                if (!reservas.length) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>No hay historial de reservas atendidas aún.
+                    </td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = reservas.map(r => {
+                    const fechaVenta = r.fecha_venta_real
+                        ? `<span class="fw-bold text-success">${new Date(r.fecha_venta_real).toLocaleString('es-BO')}</span>`
+                        : `<span class="text-muted small">No registrada</span>`;
+
+                    return `
+                    <tr>
+                        <td class="fw-bold text-secondary">#${r.id_reserva}</td>
+                        <td>
+                            <span class="fw-bold d-block">${r.cliente || '—'}</span>
+                            <small class="text-muted">CI: ${r.ci || '—'}</small>
+                        </td>
+                        <td>${new Date(r.fecha_reserva).toLocaleString('es-BO')}</td>
+                        <td>${fechaVenta}</td>
+                        <td class="fw-bold text-primary">Bs. ${parseFloat(r.costo_total_reserva || 0).toFixed(2)}</td>
+                        <td class="text-center">
+                            <span class="badge badge-estado-atendida rounded-pill px-3 py-2">
+                                <i class="bi bi-check2-all me-1"></i>Atendida
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="detalle.html?id=${r.id_reserva}" class="btn btn-outline-primary btn-sm" title="Ver detalle">
+                                <i class="bi bi-eye-fill me-1"></i>Ver Detalle
+                            </a>
+                        </td>
+                    </tr>`;
+                }).join('');
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">${err.message}</td></tr>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

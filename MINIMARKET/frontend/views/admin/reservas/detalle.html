@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Reserva | Minimarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../../css/custom.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* Ajuste personalizado para reemplazar el negro de las cabeceras de tablas por un azul minimarket combinado */
+        .table thead.table-dark,
+        .table thead,
+        thead {
+            background-color: #1e3a8a !important;
+            /* Azul marino elegante */
+            color: #ffffff !important;
+        }
+
+        /* Garantizar que los títulos de la tabla en tu vista de usuarios no usen fondo negro */
+        .bg-dark,
+        .text-bg-dark {
+            background-color: #1e3a8a !important;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed bg-light">
+
+    <div class="wrapper">
+
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light border-bottom shadow-sm">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-secondary" data-widget="pushmenu" href="#" role="button"><i
+                            class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block">
+                    <a href="../dashboard.html" class="nav-link fw-semibold text-muted">Inicio</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item dropdown user-menu">
+                    <a href="#"
+                        class="nav-link dropdown-toggle d-flex align-items-center gap-2 py-1 px-2 border rounded bg-light"
+                        data-bs-toggle="dropdown">
+                        <span id="nav-avatar"
+                            class="bg-warning text-dark fw-bold d-flex align-items-center justify-content-center rounded-circle"
+                            style="width: 30px; height: 30px; font-size: 0.85rem;"></span>
+                        <span id="nav-usuario" class="d-none d-lg-inline fw-semibold text-dark small"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end shadow border-0">
+                        <li
+                            class="user-header bg-warning d-flex flex-column align-items-center justify-content-center p-3 rounded-top">
+                            <div class="bg-white text-dark fw-bold rounded-circle d-flex align-items-center justify-content-center mb-2 shadow-sm"
+                                style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <p class="text-dark mb-0 fw-bold" id="nav-nombre-full" style="font-size: 1rem;"></p>
+                            <small class="text-dark opacity-75">Administrador del Sistema</small>
+                        </li>
+                        <li class="user-footer bg-white p-2 d-flex justify-content-end">
+                            <a href="#" class="btn btn-outline-danger btn-sm fw-bold w-100" onclick="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <aside class="main-sidebar sidebar-light-warning elevation-2 bg-white">
+            <a href="../dashboard.html"
+                class="brand-link border-bottom text-decoration-none d-flex align-items-center px-3"
+                style="background-color: #fafafa;">
+                <i class="bi bi-gear-fill text-warning fs-4 me-2"></i>
+                <span class="brand-text fw-bold text-dark" style="font-size: 1.1rem; letter-spacing: 0.5px;">MINIMARKET
+                    BELÉN</span>
+            </a>
+
+            <div class="sidebar px-2 mt-3">
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview"
+                        role="menu" data-accordion="false">
+
+                        <li class="nav-item">
+                            <a href="../dashboard.html" class="nav-link active bg-warning text-dark fw-semibold">
+                                <i class="nav-icon fas fa-tachometer-alt me-2"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-box me-2"></i>
+                                <p>Productos <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="../productos/formulario.html" class="nav-link text-muted">
+                                        <i class="bi bi-plus-circle me-2 text-primary"></i>
+                                        <p>Registrar Producto</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../productos/listar.html" class="nav-link text-muted">
+                                        <i class="bi bi-list-ul me-2 text-primary"></i>
+                                        <p>Ver Productos</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../lotes/listar.html" class="nav-link text-muted">
+                                        <i class="bi bi-layers me-2 text-secondary"></i>
+                                        <p>Ver Lotes</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../lotes/gestionar.html" class="nav-link text-muted">
+                                        <i class="bi bi-plus-square me-2 text-secondary"></i>
+                                        <p>Gestionar Lotes</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item menu-open">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-calendar-check me-2"></i>
+                                <p>Reservas <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../reservas/activas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-success" style="font-size:.5rem;"></i>
+                                        <p>Activas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/atendidas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-primary" style="font-size:.5rem;"></i>
+                                        <p>Atendidas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/canceladas.html"
+                                        class="nav-link text-muted"><i class="bi bi-circle-fill me-2 text-danger"
+                                            style="font-size:.5rem;"></i>
+                                        <p>Canceladas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../reservas/vencidas.html" class="nav-link text-muted"><i
+                                            class="bi bi-circle-fill me-2 text-secondary" style="font-size:.5rem;"></i>
+                                        <p>Vencidas</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-shopping-cart me-2"></i>
+                                <p>Ventas <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../ventas/lista.html" class="nav-link text-muted"><i
+                                            class="bi bi-list-check me-2 text-primary"></i>
+                                        <p>Todas las Ventas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/directas.html" class="nav-link text-muted"><i
+                                            class="bi bi-shop me-2 text-success"></i>
+                                        <p>Ventas Directas</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/nueva.html" class="nav-link text-muted"><i
+                                            class="bi bi-plus-circle me-2 text-warning"></i>
+                                        <p>Nueva Venta</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../ventas/reporte.html" class="nav-link text-muted"><i
+                                            class="bi bi-file-earmark-bar-graph me-2 text-danger"></i>
+                                        <p>Reporte</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="../categorias/listar.html" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-tags me-2"></i>
+                                <p>Categorías</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-dark">
+                                <i class="nav-icon fas fa-users me-2"></i>
+                                <p>Usuarios <i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="../usuarios/formulario.html"
+                                        class="nav-link text-muted"><i class="bi bi-person-plus me-2 text-primary"></i>
+                                        <p>Registrar Usuario</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../usuarios/listar.html" class="nav-link text-muted"><i
+                                            class="bi bi-people me-2 text-primary"></i>
+                                        <p>Ver Usuarios</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../roles/formulario.html" class="nav-link text-muted"><i
+                                            class="bi bi-shield-plus me-2 text-secondary"></i>
+                                        <p>Registrar Rol</p>
+                                    </a></li>
+                                <li class="nav-item"><a href="../roles/listar.html" class="nav-link text-muted"><i
+                                            class="bi bi-shield me-2 text-secondary"></i>
+                                        <p>Ver Roles</p>
+                                    </a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="content-wrapper bg-light">
+            <div class="content pt-4 px-4">
+                <div class="container-fluid">
+
+                    <div id="alert-container"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                        <div>
+                            <h3 class="fw-bold mb-1" id="titulo-pagina">
+                                <i class="bi bi-pencil-square me-2 text-primary"></i>Detalle de Reserva
+                            </h3>
+                            <p class="text-muted mb-0" id="subtitulo-pagina">Cargando información...</p>
+                        </div>
+                        <button class="btn btn-outline-secondary" onclick="history.back()">
+                            <i class="bi bi-arrow-left me-1"></i>Volver
+                        </button>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-4">
+                            <div class="card shadow border-0 h-100">
+                                <div class="card-header text-white fw-bold d-flex align-items-center"
+                                    style="background-color: #1e3a8a;">
+                                    <i class="bi bi-person-lines-fill me-2"></i>Información del Cliente
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="fw-bold mb-1" id="info-cliente">—</h5>
+                                    <p class="text-muted small mb-3">CI: <span id="info-ci">—</span></p>
+
+                                    <ul class="list-group list-group-flush mb-3">
+                                        <li
+                                            class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-secondary">Teléfono:</span>
+                                            <span id="info-telefono">—</span>
+                                        </li>
+                                        <li
+                                            class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-secondary">Correo:</span>
+                                            <span class="small" id="info-correo">—</span>
+                                        </li>
+                                    </ul>
+
+                                    <div class="alert alert-light border shadow-sm">
+                                        <p class="mb-1">
+                                            <strong>Creada el:</strong>
+                                            <span id="info-fecha-reserva">—</span>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Límite Recojo:</strong>
+                                            <span class="text-danger fw-bold" id="info-fecha-recojo">—</span>
+                                        </p>
+                                        <p class="mb-0 mt-2">
+                                            <strong>Estado:</strong>
+                                            <span id="info-badge-estado"></span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-white border-0 pb-3" id="footer-procesar-venta">
+                                    <button type="button" id="btn-procesar-venta"
+                                        class="btn btn-success w-100 py-2 fw-bold shadow-sm" onclick="submitVenta()">
+                                        <i class="bi bi-cash-coin me-2"></i>PROCESAR VENTA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="card shadow border-0">
+                                <div
+                                    class="card-header bg-white d-flex justify-content-between align-items-center py-3 border-bottom">
+                                    <h5 class="mb-0 fw-bold text-dark">
+                                        <i class="bi bi-cart me-2 text-primary"></i>Productos Reservados
+                                    </h5>
+                                    <button type="button" id="btn-abrir-modal-agregar"
+                                        class="btn btn-primary btn-sm d-none" data-bs-toggle="modal"
+                                        data-bs-target="#modalAgregar">
+                                        <i class="bi bi-plus-lg me-1"></i>Agregar Producto
+                                    </button>
+                                </div>
+
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead class="table-header-custom">
+                                                <tr>
+                                                    <th class="ps-4">Producto</th>
+                                                    <th class="text-center">Precio Unit.</th>
+                                                    <th class="text-center">Cant.</th>
+                                                    <th class="text-center d-none" id="th-descuento">Desc. Unid. (Bs)
+                                                    </th>
+                                                    <th class="text-end pe-4">Total</th>
+                                                    <th class="text-center d-none" id="th-acciones">Acción</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbody-items">
+                                                <tr>
+                                                    <td colspan="6" class="text-center py-5">
+                                                        <span
+                                                            class="spinner-border spinner-border-sm text-primary me-2"></span>Cargando...
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot class="bg-light" id="tfoot-total">
+                                                <tr>
+                                                    <td colspan="3" class="text-end fw-bold fs-5 pt-3">TOTAL A PAGAR:
+                                                    </td>
+                                                    <td colspan="2"
+                                                        class="fw-bold fs-4 text-success pt-3 pe-4 text-end">
+                                                        Bs. <span id="gran-total">0.00</span>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-white text-muted small text-center py-3 d-none"
+                                    id="footer-solo-lectura">
+                                    Este documento es informativo. Para realizar cambios ve a "Reservas Activas".
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalAgregar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-plus-circle me-2"></i>Agregar Producto
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="agregarItemReserva(event)">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Producto <span class="text-danger">*</span></label>
+                            <select id="select-agregar-producto" class="form-select" required>
+                                <option value="">— Seleccione un producto —</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Cantidad <span class="text-danger">*</span></label>
+                            <input type="number" id="input-agregar-cantidad" class="form-control" min="1" value="1"
+                                required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary fw-bold">
+                            <i class="bi bi-plus-lg me-1"></i>Agregar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEditarItem" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-pencil me-2"></i>Editar Cantidad
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="guardarCantidadItem(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="edit-id-reserva-prod">
+                        <label class="form-label fw-bold">Nueva cantidad:</label>
+                        <input type="number" id="edit-cantidad-item" class="form-control input-xs mx-auto" min="1"
+                            required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-warning btn-sm fw-bold">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <script src="../../../js/api.js"></script>
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/reservas.js"></script>
+
+</body>
+
+</html>
+
+
+<script>
+    // ID de reserva (compartido con reservas.js)
+    let _idReserva = null;
+    let _esActiva = false;
+    let _items = [];  // cache para recalcular totales al cambiar descuentos
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Verificar sesión
+        const token = sessionStorage.getItem('api_token');
+        const rol = (sessionStorage.getItem('rol') || '').toLowerCase();
+        if (!token || (rol !== 'administrador' && rol !== 'empleado')) {
+            window.location.href = '../../login.html'; return;
+        }
+        const nombre = sessionStorage.getItem('nombre_completo') || '';
+        const usuario = sessionStorage.getItem('usuario') || '';
+        document.getElementById('nav-avatar').textContent = nombre.charAt(0).toUpperCase();
+        document.getElementById('nav-usuario').textContent = usuario;
+        document.getElementById('nav-nombre-full').textContent = nombre;
+
+        // Obtener id de la URL
+        const params = new URLSearchParams(window.location.search);
+        _idReserva = parseInt(params.get('id')) || null;
+        if (!_idReserva) { window.location.href = 'activas.html'; return; }
+
+        cargarDetalle();
+    });
+
+    // ----------------------------------------------------------
+    // CARGAR DETALLE COMPLETO
+    // ----------------------------------------------------------
+    async function cargarDetalle() {
+        try {
+            const res = await api.get(`/reservas/${_idReserva}`);
+            const r = res.data;
+            _items = r.items || [];
+            _esActiva = r.estado === 'Activa';
+
+            // ---------- ENCABEZADO ----------
+            const titulo = _esActiva
+                ? `<i class="bi bi-pencil-square me-2 text-primary"></i>Editar Reserva #${r.id_reserva}`
+                : `<i class="bi bi-eye-fill me-2 text-secondary"></i>Detalle de Reserva #${r.id_reserva}`;
+            document.getElementById('titulo-pagina').innerHTML = titulo;
+            document.getElementById('subtitulo-pagina').textContent = _esActiva
+                ? 'Puedes editar ítems, descuentos y procesar la venta.'
+                : 'Vista de solo lectura.';
+
+            // ---------- DATOS DEL CLIENTE ----------
+            document.getElementById('info-cliente').textContent = r.cliente || '—';
+            document.getElementById('info-ci').textContent = r.ci || '—';
+            document.getElementById('info-telefono').textContent = r.telefono || 'S/N';
+            document.getElementById('info-correo').textContent = r.correo || 'S/N';
+            document.getElementById('info-fecha-reserva').textContent =
+                new Date(r.fecha_reserva).toLocaleString('es-BO');
+            document.getElementById('info-fecha-recojo').textContent =
+                r.fecha_reserva ? new Date(r.fecha_reserva).toLocaleString('es-BO') : '—';
+
+            // Badge de estado
+            const badgeMap = {
+                'Activa': 'badge-estado-activa',
+                'Atendida': 'badge-estado-atendida',
+                'Cancelada': 'badge-estado-cancelada',
+                'Vencida': 'badge-estado-vencida',
+            };
+            document.getElementById('info-badge-estado').innerHTML =
+                `<span class="badge ${badgeMap[r.estado] || 'bg-secondary'}">${r.estado}</span>`;
+
+            // ---------- CONTROLES SEGÚN ESTADO ----------
+            if (_esActiva) {
+                // Mostrar botón agregar, columnas descuento/acción, botón procesar venta
+                document.getElementById('btn-abrir-modal-agregar').classList.remove('d-none');
+                document.getElementById('th-descuento').classList.remove('d-none');
+                document.getElementById('th-acciones').classList.remove('d-none');
+                cargarSelectAgregarProducto();
+            } else {
+                // Ocultar footer de venta, mostrar aviso solo lectura
+                document.getElementById('footer-procesar-venta').classList.add('d-none');
+                document.getElementById('footer-solo-lectura').classList.remove('d-none');
+            }
+
+            // ---------- TABLA DE ÍTEMS ----------
+            renderItems(_items);
+
+        } catch (err) {
+            mostrarAlerta('No se pudo cargar la reserva: ' + err.message, 'danger');
+        }
+    }
+
+    // ----------------------------------------------------------
+    // RENDER ÍTEMS
+    // ----------------------------------------------------------
+    function renderItems(items) {
+        const tbody = document.getElementById('tbody-items');
+        const colSpan = _esActiva ? 6 : 4;
+
+        if (!items.length) {
+            tbody.innerHTML = `<tr><td colspan="${colSpan}" class="text-center py-5 text-muted">
+            Esta reserva no tiene productos registrados.
+        </td></tr>`;
+            actualizarGranTotal();
+            return;
+        }
+
+        tbody.innerHTML = items.map((item, idx) => {
+            const precio = parseFloat(item.precio_unitario);
+            const cant = parseInt(item.cantidad_reservada);
+            const subtotal = precio * cant;
+
+            // Columna descuento (solo Activa)
+            const colDesc = _esActiva
+                ? `<td class="text-center">
+                <input type="number" class="form-control form-control-sm input-xs mx-auto border-warning input-descuento"
+                    step="0.50" min="0" value="0.00"
+                    data-precio="${precio}" data-cantidad="${cant}"
+                    oninput="recalcularTotales()">
+               </td>` : '';
+
+            // Columna acciones (solo Activa)
+            const colAccion = _esActiva
+                ? `<td class="text-center">
+                <div class="d-flex justify-content-center gap-1">
+                    <button class="btn btn-sm btn-outline-warning" title="Editar cantidad"
+                        onclick="abrirModalEditarItem(${item.id_reserva_prod}, ${cant})">
+                        <i class="bi bi-pencil-fill"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" title="Quitar producto"
+                        onclick="eliminarItemReserva(${_idReserva}, ${item.id_reserva_prod})">
+                        <i class="bi bi-trash-fill"></i>
+                    </button>
+                </div>
+               </td>` : '';
+
+            return `
+        <tr class="fila-producto">
+            <td class="ps-4">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="/SistemaReservasMinimarket/uploads/productos/${item.imagen_prod || ''}"
+                        class="img-mini"
+                        onerror="this.onerror=null; this.src='../../../img/sin_imagen.png'">
+                    <div>
+                        <span class="fw-bold d-block">${item.nombre_prod}</span>
+                        <small class="text-muted">${item.presentacion || ''}</small>
+                    </div>
+                </div>
+            </td>
+            <td class="text-center">Bs. ${precio.toFixed(2)}</td>
+            <td class="text-center fw-bold">${cant}</td>
+            
+            ${colDesc}
+            <td class="text-end pe-4 fw-bold text-primary total-fila">
+                Bs. ${subtotal.toFixed(2)}
+            </td>
+            ${colAccion}
+        </tr>`;
+        }).join('');
+
+        actualizarGranTotal();
+    }
+
+    // ----------------------------------------------------------
+    // RECALCULAR TOTALES al escribir descuentos
+    // ----------------------------------------------------------
+    function recalcularTotales() {
+        let gran = 0;
+        document.querySelectorAll('.fila-producto').forEach(fila => {
+            const input = fila.querySelector('.input-descuento');
+            const precio = parseFloat(input.dataset.precio);
+            const cantidad = parseFloat(input.dataset.cantidad);
+            const desc = parseFloat(input.value) || 0;
+            const total = Math.max(0, (precio - desc) * cantidad);
+            fila.querySelector('.total-fila').textContent = `Bs. ${total.toFixed(2)}`;
+            gran += total;
+        });
+        document.getElementById('gran-total').textContent = gran.toFixed(2);
+    }
+
+    function actualizarGranTotal() {
+        const total = _items.reduce((s, i) => s + parseFloat(i.precio_unitario) * parseInt(i.cantidad_reservada), 0);
+        document.getElementById('gran-total').textContent = total.toFixed(2);
+    }
+
+    // ----------------------------------------------------------
+    // PROCESAR VENTA desde este detalle
+    // Recoge los descuentos de los inputs y llama a confirmarVentaReserva()
+    // ----------------------------------------------------------
+    async function submitVenta() {
+        const result = await Swal.fire({
+            title: "¿Confirmar la venta? Se aplicarán los descuentos ingresados.",
+            text: "Esta accion se puede deshacer",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Si, Confirmar",
+            cancelButtonText: "Cancelar"
+        });
+
+        if (!result.isConfirmed) return;
+        confirmarVentaReserva(_idReserva);
+    }
+
+    // Sobreescribir confirmarVentaReserva de reservas.js
+    // para recoger los descuentos de ESTA página
+    async function confirmarVentaReserva(idReserva) {
+        const descuentos = {};
+        document.querySelectorAll('.input-descuento').forEach(input => {
+            const idRp = input.closest('tr').querySelector('[data-id-reserva-prod]')?.value;
+            // Buscamos id_reserva_prod desde los items cacheados por índice de fila
+        });
+
+        // Obtener descuentos usando data-attributes de filas
+        const filas = document.querySelectorAll('.fila-producto');
+        _items.forEach((item, idx) => {
+            const fila = filas[idx];
+            const input = fila?.querySelector('.input-descuento');
+            if (input) {
+                descuentos[item.id_reserva_prod] = parseFloat(input.value) || 0;
+            }
+        });
+
+        const btn = document.getElementById('btn-procesar-venta');
+        btnLoading(btn, 'Procesando...');
+
+        try {
+            const res = await api.post('/ventas/reserva', {
+                id_reserva: idReserva,
+                descuentos,
+            });
+            mostrarAlerta('✅ Venta registrada correctamente.', 'success');
+            setTimeout(() => {
+                window.location.href = `../ventas/detalle.html?id=${res.data.id_venta}`;
+            }, 1500);
+            await Swal.fire({
+                icon: "success",
+                title: "Venta Procesada correctamente",
+                text: "LA venta fue procesada correctamente",
+                timer: 1500,
+                showConfirmButton: false,
+            });
+        } catch (err) {
+            manejarError(err, btn);
+        }
+    }
+
+    // ── Carga el select de productos en modal Agregar Ítem ──────
+    async function cargarSelectAgregarProducto() {
+        try {
+            const res = await api.get('/productos');
+            const select = document.getElementById('select-agregar-producto');
+            if (!select) return;
+            select.innerHTML = '<option value="">— Seleccione producto —</option>'
+                + (res.data || [])
+                    .filter(p => p.Stock_total_prod > 0)
+                    .map(p =>
+                        `<option value="${p.id_producto}"
+                             data-precio="${p.precio_minimo || 0}">
+                        ${p.nombre_prod} — Stock: ${p.Stock_total_prod} ${p.unidad_medida || ''}
+                    </option>`
+                    ).join('');
+        } catch (err) {
+            mostrarAlerta('Error al cargar productos: ' + err.message, 'danger');
+        }
+    }
+
+    // ── Agregar ítem a reserva ──────
+    async function agregarItemReserva(event) {
+        event.preventDefault();
+        const select = document.getElementById('select-agregar-producto');
+        const idProd = parseInt(select?.value);
+        const cantidad = parseInt(document.getElementById('input-agregar-cantidad')?.value);
+
+        if (!idProd || isNaN(cantidad) || cantidad < 1) {
+            mostrarAlerta('Selecciona un producto y cantidad válida.', 'warning');
+            return;
+        }
+        const btn = event.submitter;
+        if (btn) btnLoading(btn, 'Agregando...');
+
+        try {
+            await api.put(`/reservas/${_idReserva}`, {
+                accion: 'agregar_item', id_producto: idProd, cantidad
+            });
+            mostrarAlerta('Producto agregado a la reserva.', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('modalAgregar'))?.hide();
+            if (btn) btnReset(btn);
+            cargarDetalle(); // recargar
+        } catch (err) {
+            manejarError(err, btn);
+        }
+    }
+    function abrirModalEditarItem(idReservaProd, cantidadActual) {
+        // Asignar los valores a los inputs del modalEditarItem
+        document.getElementById('edit-id-reserva-prod').value = idReservaProd;
+        document.getElementById('edit-cantidad-item').value = cantidadActual;
+
+        // Levantar el modal de Bootstrap de forma manual
+        const modalElement = document.getElementById('modalEditarItem');
+        const modalInstance = new bootstrap.Modal(modalElement);
+        modalInstance.show();
+    }
+async function guardarCantidadItem(event) {
+    event.preventDefault();
+    
+    const idReservaProd = document.getElementById('edit-id-reserva-prod').value;
+    const nuevaCantidad = parseInt(document.getElementById('edit-cantidad-item').value);
+
+    if (isNaN(nuevaCantidad) || nuevaCantidad < 1) {
+        Swal.fire('Atención', 'Por favor, ingresa una cantidad válida.', 'warning');
+        return;
+    }
+
+    const btn = event.submitter;
+    if (btn && typeof btnLoading === 'function') btnLoading(btn, 'Actualizando...');
+
+    try {
+        // Ajusta la ruta según la arquitectura de tu API (ej. pasar id_reserva_prod en el body o URL)
+        await api.put(`/reservas/${_idReserva}`, {
+            accion: 'actualizar_item',
+            id_reserva_prod: idReservaProd,
+            cantidad: nuevaCantidad
+        });
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Cantidad actualizada',
+            timer: 1500,
+            showConfirmButton: false
+        });
+
+        // Cerrar modal
+        const modalElement = document.getElementById('modalEditarItem');
+        bootstrap.Modal.getInstance(modalElement)?.hide();
+
+        if (btn && typeof btnReset === 'function') btnReset(btn);
+        
+        // Recargar la tabla con los nuevos datos
+        cargarDetalle();
+    } catch (err) {
+        if (typeof manejarError === 'function') {
+            manejarError(err, btn);
+        } else {
+            Swal.fire('Error', err.message, 'error');
+            if (btn && typeof btnReset === 'function') btnReset(btn);
+        }
+    }
+}
+
+// 3. Elimina un producto de la reserva con confirmación previa
+async function eliminarItemReserva(idReserva, idReservaProd) {
+    const result = await Swal.fire({
+        title: '¿Quitar este producto?',
+        text: 'El producto será removido de la lista de reservas.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Sí, quitar',
+        cancelButtonText: 'Cancelar'
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+        // Ajusta el método (puede ser DELETE o PUT según el backend de tu minimarket)
+        await api.put(`/reservas/${idReserva}`, {
+            accion: 'eliminar_item',
+            id_reserva_prod: idReservaProd
+        });
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Producto quitado',
+            timer: 1500,
+            showConfirmButton: false
+        });
+
+        // Recargar la tabla
+        cargarDetalle();
+    } catch (err) {
+        if (typeof manejarError === 'function') {
+            manejarError(err);
+        } else {
+            Swal.fire('Error', 'No se pudo quitar el producto: ' + err.message, 'error');
+        }
+    }
+}
+</script>
+
+</body>
+
+</html>

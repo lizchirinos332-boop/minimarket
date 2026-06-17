@@ -1,0 +1,37 @@
+/* Contenedor de resultados */
+.custom-search-results {
+    background-color: #fff;
+    max-height: 450px;
+    overflow-y: auto;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Items de la lista */
+.custom-search-results .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.custom-search-results .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Input del buscador */
+.custom-search-input {
+    border: none;
+    box-shadow: none !important;
+    font-size: 1.2rem;
+    padding: 15px;
+}
+
+.custom-search-input:focus {
+    background-color: transparent;
+}
+
+.custom-search-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: #6c757d;
+}

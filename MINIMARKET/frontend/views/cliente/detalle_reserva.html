@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Reserva | Minimarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/custom.css">
+    <link rel="stylesheet" href="../../css/buscador.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- ===== NAVBAR CLIENTE ===== -->
+        <!-- ===================== NAVBAR ===================== -->
+    <header class="fixed-top shadow-sm bg-white" id="mainHeader">
+        <!-- Top Row -->
+        <div class="container-fluid border-bottom py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <!-- Logo -->
+            <a class="navbar-brand custom-logo-link d-flex align-items-center" href="../index.html" style="text-decoration:none;">
+                <div class="bg-primary text-white rounded p-1 me-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-shop fs-4"></i>
+                </div>
+                <span class="fw-bold fs-5 text-primary" style="letter-spacing:-0.5px;">MINIMARKET</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group d-none d-md-flex mx-2 shadow-sm" style="max-width: 450px; flex:1;">
+                <input type="text" class="form-control bg-light border-0 py-2" placeholder="¿Qué estás buscando?" style="border-radius: 8px 0 0 8px; font-weight:500;">
+                <button class="btn btn-primary text-white px-3" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" style="border-radius: 0 8px 8px 0;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search Icon -->
+            <button class="btn btn-light d-md-none border-0 text-primary" data-bs-toggle="modal" data-bs-target="#searchModal">
+                 <i class="bi bi-search fs-4"></i>
+            </button>
+
+            <!-- Right Side User Actions -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Guest Menu -->
+                <div id="nav-guest" class="d-none">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            Iniciar sesión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 12px;">
+                            <li><a class="dropdown-item fw-bold text-primary py-2" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-person-plus me-2 text-muted"></i> Registrarse</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Client Menu -->
+                <div id="nav-cliente" class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div id="nav-avatar" class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" style="width:32px;height:32px;font-size:.9rem;"></div>
+                            <span id="nav-nombre" class="d-none d-lg-inline fw-bold"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 12px;">
+                            <li class="px-3 py-2 text-muted small border-bottom"><strong id="nav-nombre-full"></strong></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="perfil.html"><i class="bi bi-person-circle me-2"></i> Mi Perfil</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="pendientes.html"><i class="bi bi-clock me-2"></i> Mis Reservas</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="historial.html"><i class="bi bi-journal-text me-2"></i> Historial</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="compras.html"><i class="bi bi-bag me-2"></i> Compras</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger fw-bold py-2" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Cart Icon -->
+                <a href="reservas.html" class="text-primary position-relative fs-4 text-decoration-none bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="bi bi-cart3"></i>
+                    <span id="carrito-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm" style="display:none; font-size:0.65rem;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- ===================== MODAL BUSCADOR ===================== -->
+    <div class="modal fade custom-search-modal" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl custom-search-dialog-xl">
+            <div class="modal-content custom-search-content">
+                <div class="modal-body p-0">
+                    <div class="input-group custom-search-input-group border-0">
+                        <span class="input-group-text custom-search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control custom-search-input" id="searchInput"
+                            placeholder="Buscar productos..." aria-label="Buscar">
+                        <button type="button" class="btn custom-search-close" data-bs-dismiss="modal"><i
+                                class="bi bi-x-lg"></i></button>
+                    </div>
+                    <div id="searchResults" class="custom-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ===== CONTENIDO ===== -->
+    <main class="container custom-main-content pb-5">
+
+        <div id="alert-container"></div>
+
+        <!-- Encabezado -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-primary mb-0">
+                <i class="bi bi-receipt me-2"></i>Detalle de la Reserva <span id="titulo-id"></span>
+            </h2>
+            <button class="btn btn-outline-secondary" onclick="history.back()">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </button>
+        </div>
+
+        <!-- Card principal -->
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Resumen general -->
+                <div class="card card-resumen mb-4 border-primary border-opacity-25">
+                    <div
+                        class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-info-circle me-2"></i>Resumen General</h5>
+                        <span id="badge-estado" class="badge rounded-pill fs-6 px-3"></span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="fw-bold">Fecha de Creación:</span>
+                                <span id="info-fecha-creacion" class="text-muted"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="fw-bold">Fecha Estimada (Tentativa):</span>
+                                <span id="info-fecha-tentativa" class="text-muted fst-italic"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="fw-bold">Fecha Definitiva de Recojo:</span>
+                                <span id="info-fecha-recojo" class="fw-bold text-primary"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="fw-bold">Costo Total Estimado:</span>
+                                <span id="info-total" class="fw-bold text-success fs-5"></span>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <span class="fw-bold d-block mb-1">Observaciones:</span>
+                                <p id="info-observaciones" class="text-muted small fst-italic mb-0"></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Productos de la reserva -->
+                <h5 class="fw-bold text-secondary mb-3">
+                    <i class="bi bi-boxes me-2"></i>Productos Incluidos
+                </h5>
+
+                <!-- Estado de carga / vacío -->
+                <div id="productos-spinner" class="text-center py-4">
+                    <span class="spinner-border text-primary"></span>
+                </div>
+                <div id="productos-vacio" class="d-none alert alert-warning">
+                    No se encontraron productos en esta reserva.
+                </div>
+
+                <!-- Lista de productos -->
+                <div class="list-group shadow-sm d-none" id="lista-productos">
+
+                    <!-- Cabecera de la lista -->
+                    <div class="list-group-item list-group-item-light d-flex justify-content-between fw-bold py-2">
+                        <span style="width:50%">Producto</span>
+                        <span class="text-end" style="width:45%">Detalle de Costo</span>
+                    </div>
+
+                    <!-- Ítems renderizados por JS -->
+                    <div id="items-productos"></div>
+
+                </div>
+
+                <!-- Botón volver -->
+                <div class="text-center mt-4">
+                    <a href="pendientes.html" class="btn btn-secondary px-4">
+                        <i class="bi bi-arrow-left me-2"></i>Volver a Mis Reservas
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold text-uppercase"><i class="bi bi-shop me-2"></i>Minimarket</h6>
+                    <p class="text-muted small mb-0">Tu tienda de abarrotes, bebidas y productos de primera necesidad, siempre cerca de ti.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase small">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li><a href="../index.html" class="text-muted text-decoration-none">Catálogo</a></li>
+                        <li><a href="reservas.html" class="text-muted text-decoration-none">Mi Carrito</a></li>
+                        <li><a href="pendientes.html" class="text-muted text-decoration-none">Mis Reservas</a>
+                        </li>
+                        <li><a href="historial.html" class="text-muted text-decoration-none">Historial</a></li>
+                        <li><a href="compras.html" class="text-muted text-decoration-none">Mis Compras</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-uppercase small">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3">
+            <p class="text-muted small mb-0">Programación Avanzada | Minimarket © 2026<span id="anio"></span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/buscador.js"></script>
+
+    <script>
+        // Migrado de: public/detalle_reserva.php
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('api_token');
+            const rol = (sessionStorage.getItem('rol') || '').toLowerCase();
+            if (!token || rol !== 'cliente') {
+                window.location.href = '../login.html'; return;
+            }
+            const nombre = sessionStorage.getItem('nombre_completo') || '';
+            document.getElementById('nav-avatar').textContent = nombre.charAt(0).toUpperCase();
+            document.getElementById('nav-nombre').textContent = nombre.split(' ')[0];
+            document.getElementById('nav-nombre-full').textContent = nombre;
+
+            // En lugar de buscar en la URL (?id=), leemos el almacenamiento seguro
+            const id = localStorage.getItem('ver_id_reserva');
+            if (!id) { window.location.href = 'pendientes.html'; return; }
+
+            cargarDetalle(id);
+        });
+
+        // Carga y renderiza el detalle de una reserva específica usando localStorage
+        async function cargarDetalle() {
+            // 🚀 LEER EL CASILLERO DE MEMORIA:
+            const id = localStorage.getItem('ver_id_reserva');
+            // Control de seguridad: Si no hay ID guardado, abortamos y redirigimos
+            if (!id) {
+                mostrarAlerta('No se especificó ninguna reserva válida.', 'danger');
+                setTimeout(() => {
+                    window.location.href = 'pendientes.html'; // O la lista de reservas
+                }, 2000);
+                return;
+            }
+
+            try {
+                const res = await api.get(`/reservas/${id}`);
+                const r = res.data;
+
+                // Título
+                document.getElementById('titulo-id').textContent = `#${r.id_reserva}`;
+                document.title = `Reserva #${r.id_reserva} | Minimarket`;
+
+                // Badge de estado
+                const badgeMap = {
+                    'Activa': 'bg-warning text-dark',
+                    'Atendida': 'badge-estado-atendida',
+                    'Cancelada': 'badge-estado-cancelada',
+                    'Vencida': 'badge-estado-vencida',
+                };
+                const badge = document.getElementById('badge-estado');
+                badge.className = `badge rounded-pill fs-6 px-3 ${badgeMap[r.estado] || 'bg-secondary'}`;
+                badge.textContent = r.estado;
+
+                // Fechas
+                document.getElementById('info-fecha-creacion').textContent =
+                    new Date(r.fecha_reserva).toLocaleString('es-BO');
+
+                document.getElementById('info-fecha-tentativa').textContent = r.fecha_tentativa
+                    ? `⏱ ${new Date(r.fecha_tentativa).toLocaleString('es-BO')}`
+                    : 'No especificada';
+
+                document.getElementById('info-fecha-recojo').innerHTML = r.fecha_reserva
+                    ? `<i class="bi bi-truck me-1"></i>${new Date(r.fecha_reserva).toLocaleString('es-BO')}`
+                    : '<span class="text-muted fst-italic">No especificada</span>';
+
+                document.getElementById('info-total').textContent =
+                    `Bs. ${parseFloat(r.costo_total_reserva || 0).toFixed(2)}`;
+
+                document.getElementById('info-observaciones').textContent =
+                    r.detalles || 'El cliente no especificó observaciones.';
+
+                // Productos
+                document.getElementById('productos-spinner').classList.add('d-none');
+                const items = r.items || [];
+
+                if (!items.length) {
+                    document.getElementById('productos-vacio').classList.remove('d-none');
+                    return;
+                }
+
+                document.getElementById('lista-productos').classList.remove('d-none');
+                document.getElementById('items-productos').innerHTML = items.map(item => `
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start py-3">
+                    <div class="me-auto" style="width:50%">
+                        <span class="fw-bold text-primary d-block">${item.nombre_prod}</span>
+                        <small class="text-muted">
+                            Unidad: ${item.unidad_medida} | Presentación: ${item.presentacion || '—'}
+                        </small>
+                    </div>
+                    <div class="text-end" style="width:45%">
+                        <span class="d-block text-secondary">
+                            Cantidad: <strong>${item.cantidad_reservada}</strong>
+                        </span>
+                        <span class="d-block text-dark">
+                            Precio unitario: <strong>Bs. ${parseFloat(item.precio_unitario).toFixed(2)}</strong>
+                        </span>
+                        <span class="d-block text-success fw-bold">
+                            Subtotal: Bs. ${(parseFloat(item.precio_unitario) * parseInt(item.cantidad_reservada)).toFixed(2)}
+                        </span>
+                    </div>
+                </div>`
+                ).join('');
+
+            } catch (err) {
+                document.getElementById('productos-spinner').classList.add('d-none');
+                mostrarAlerta('No se pudo cargar la reserva: ' + err.message, 'danger');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

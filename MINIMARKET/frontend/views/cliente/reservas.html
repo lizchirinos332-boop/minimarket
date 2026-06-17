@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito de Reservas | Minimarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/custom.css">
+    <link rel="stylesheet" href="../../css/buscador.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- ===== NAVBAR CLIENTE ===== -->
+        <!-- ===================== NAVBAR ===================== -->
+    <header class="fixed-top shadow-sm bg-white" id="mainHeader">
+        <!-- Top Row -->
+        <div class="container-fluid border-bottom py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <!-- Logo -->
+            <a class="navbar-brand custom-logo-link d-flex align-items-center" href="../index.html" style="text-decoration:none;">
+                <div class="bg-primary text-white rounded p-1 me-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-shop fs-4"></i>
+                </div>
+                <span class="fw-bold fs-5 text-primary" style="letter-spacing:-0.5px;">MINIMARKET</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group d-none d-md-flex mx-2 shadow-sm" style="max-width: 450px; flex:1;">
+                <input type="text" class="form-control bg-light border-0 py-2" placeholder="¿Qué estás buscando?" style="border-radius: 8px 0 0 8px; font-weight:500;">
+                <button class="btn btn-primary text-white px-3" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" style="border-radius: 0 8px 8px 0;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search Icon -->
+            <button class="btn btn-light d-md-none border-0 text-primary" data-bs-toggle="modal" data-bs-target="#searchModal">
+                 <i class="bi bi-search fs-4"></i>
+            </button>
+
+            <!-- Right Side User Actions -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Guest Menu -->
+                <div id="nav-guest" class="d-none">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            Iniciar sesión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 12px;">
+                            <li><a class="dropdown-item fw-bold text-primary py-2" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-person-plus me-2 text-muted"></i> Registrarse</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Client Menu -->
+                <div id="nav-cliente" class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div id="nav-avatar" class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" style="width:32px;height:32px;font-size:.9rem;"></div>
+                            <span id="nav-nombre" class="d-none d-lg-inline fw-bold"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 12px;">
+                            <li class="px-3 py-2 text-muted small border-bottom"><strong id="nav-nombre-full"></strong></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="perfil.html"><i class="bi bi-person-circle me-2"></i> Mi Perfil</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="pendientes.html"><i class="bi bi-clock me-2"></i> Mis Reservas</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="historial.html"><i class="bi bi-journal-text me-2"></i> Historial</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="compras.html"><i class="bi bi-bag me-2"></i> Compras</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger fw-bold py-2" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Cart Icon -->
+                <a href="reservas.html" class="text-primary position-relative fs-4 text-decoration-none bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="bi bi-cart3"></i>
+                    <span id="carrito-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm" style="display:none; font-size:0.65rem;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- ===================== MODAL BUSCADOR ===================== -->
+    <div class="modal fade custom-search-modal" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl custom-search-dialog-xl">
+            <div class="modal-content custom-search-content">
+                <div class="modal-body p-0">
+                    <div class="input-group custom-search-input-group border-0">
+                        <span class="input-group-text custom-search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control custom-search-input" id="searchInput"
+                            placeholder="Buscar productos..." aria-label="Buscar">
+                        <button type="button" class="btn custom-search-close" data-bs-dismiss="modal"><i
+                                class="bi bi-x-lg"></i></button>
+                    </div>
+                    <div id="searchResults" class="custom-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ===== CONTENIDO ===== -->
+    <main class="container custom-main-content pb-5">
+
+        <div id="alert-container"></div>
+
+        <h2 class="fw-bold text-primary mb-1">
+            <i class="bi bi-cart-check-fill me-2"></i>Mi Carrito de Reservas
+        </h2>
+        <p class="text-muted mb-4">Revisa los productos que quieres reservar y confirma tu solicitud.</p>
+
+        <!-- ================================================
+         ESTADO VACÍO
+         reservas.js usa: carrito-vacio con style.display
+    ================================================ -->
+        <div id="carrito-vacio" style="display:none;">
+            <div class="alert alert-info text-center py-5">
+                <i class="bi bi-info-circle-fill fs-1 d-block mb-3"></i>
+                <h4 class="fw-bold">¡Tu carrito de reservas está vacío!</h4>
+                <p class="mb-4">Explora nuestro catálogo y agrega productos para hacer una reserva.</p>
+                <a href="../index.html" class="btn btn-primary px-4">
+                    <i class="bi bi-box-seam me-2"></i>Ir al Catálogo
+                </a>
+            </div>
+        </div>
+
+        <!-- ================================================
+         ESTADO CON ÍTEMS
+         reservas.js usa: carrito-form con style.display
+    ================================================ -->
+        <div id="carrito-form" style="display:none;">
+
+            <!-- Tabla de ítems -->
+            <!-- reservas.js renderiza dentro de: contenedor-carrito -->
+            <div class="card card-custom bg-white mb-4">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-primary">
+                                <tr>
+                                   
+                                    <th class="text-center">Producto</th>
+                                    <th class="text-center">Cantidad</th>
+                                    <th class="text-end">Precio</th>
+                                    <th class="text-end">Subtotal</th>
+                                    <th class="text-center pe-3">Quitar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contenedor-carrito"></tbody>
+                            <tfoot class="bg-light">
+                                <tr>
+                                    <td colspan="4" class="text-end fw-bold fs-5 pt-3">TOTAL:</td>
+                                    <td class="text-end fw-bold fs-4 text-primary pt-3">
+                                        Bs. <span id="total-carrito">0.00</span>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de confirmación -->
+            <div class="row g-4">
+
+                <!-- Col izquierda: fechas y observaciones -->
+                <div class="col-lg-8">
+                    <div class="card card-resumen p-4">
+                        <h5 class="fw-bold text-primary mb-4">
+                            <i class="bi bi-calendar-check me-2"></i>Detalles para la Reserva
+                        </h5>
+
+                        <!-- Toggle fecha tentativa -->
+                        <!-- reservas.js busca: toggle_fecha_tentativa y fecha_tentativa_group -->
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="toggle_fecha_tentativa">
+                            <label class="form-check-label fw-semibold" for="toggle_fecha_tentativa">
+                                ¿Quieres indicar una Fecha Estimada de Recojo (tentativa)?
+                            </label>
+                        </div>
+
+                        <!-- Fecha tentativa (oculto por defecto) -->
+                        <!-- reservas.js busca: fecha_tentativa_group, fecha_tentativa_date, fecha_tentativa_time -->
+                        <div id="fecha_tentativa_group" style="display:none;" class="mb-3">
+                            <label class="form-label fw-semibold text-muted">
+                                Fecha y Hora Estimada (Tentativa):
+                            </label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="date" id="fecha_tentativa_date" class="form-control">
+                                </div>
+                                <div class="col-6">
+                                    <select id="fecha_tentativa_time" class="form-select">
+                                        <option value="">— Hora —</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">13:00 PM</option>
+                                        <option value="14:00">14:00 PM</option>
+                                        <option value="15:00">15:00 PM</option>
+                                        <option value="16:00">16:00 PM</option>
+                                        <option value="17:00">17:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <small class="text-muted">Debe ser anterior o igual a la fecha definitiva.</small>
+                        </div>
+
+                        <!-- Fecha definitiva (requerida) -->
+                        <!-- reservas.js busca: fecha_recojo_date, fecha_recojo_time -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Fecha y Hora Definitiva de Recojo <span class="text-danger">*</span>
+                            </label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="date" id="fecha_reserva_date" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <select id="fecha_reserva_time" class="form-select" required>
+                                        <option value="">— Hora —</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">13:00 PM</option>
+                                        <option value="14:00">14:00 PM</option>
+                                        <option value="15:00">15:00 PM</option>
+                                        <option value="16:00">16:00 PM</option>
+                                        <option value="17:00">17:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>Hora en punto entre 9:00 y 17:00.
+                            </small>
+                        </div>
+
+                        <!-- Observaciones -->
+                        <!-- reservas.js busca: detalles -->
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold" for="detalles">
+                                Observaciones <span class="text-muted fw-normal">(Opcional)</span>
+                            </label>
+                            <textarea id="detalles" class="form-control" rows="3" maxlength="255"
+                                placeholder="Ej: Empacar con cuidado los artículos frágiles."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col derecha: resumen y botón confirmar -->
+                <div class="col-lg-4">
+                    <div class="card card-resumen panel-resumen-sticky">
+                        <div class="card-body">
+                            <h5 class="fw-bold mb-3">Resumen del Pedido</h5>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="fw-bold fs-5">Total Estimado:</span>
+                                <span class="fw-bold fs-4 text-primary">
+                                    Bs. <span id="total-carrito-sidebar">0.00</span>
+                                </span>
+                            </div>
+
+                            <!-- reservas.js escucha click en: btn-confirmar-reserva -->
+                            <button id="btn-confirmar-reserva" class="btn btn-success btn-lg w-100 fw-bold">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Confirmar Reserva
+                            </button>
+                            <p class="text-muted small text-center mt-2 mb-0">
+                                <i class="bi bi-shield-check me-1"></i>Sin cargo hasta el recojo en tienda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold text-uppercase"><i class="bi bi-shop me-2"></i>Minimarket</h6>
+                    <p class="text-muted small mb-0">Tu tienda de abarrotes, bebidas y productos de primera necesidad, siempre cerca de ti.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase small">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li><a href="../index.html" class="text-muted text-decoration-none">Catálogo</a></li>
+                        <li><a href="reservas.html" class="text-muted text-decoration-none">Mi Carrito</a></li>
+                        <li><a href="pendientes.html" class="text-muted text-decoration-none">Mis Reservas</a>
+                        </li>
+                        <li><a href="historial.html" class="text-muted text-decoration-none">Historial</a></li>
+                        <li><a href="compras.html" class="text-muted text-decoration-none">Mis Compras</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-uppercase small">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3">
+            <p class="text-muted small mb-0">Programación Avanzada | Minimarket © 2026<span id="anio"></span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/reservas.js"></script>
+    <script src="../../js/buscador.js"></script>
+
+    <!--
+    reservas.js ya tiene su propio DOMContentLoaded que:
+    1. Valida sesión y llena navbar
+    2. Llama cargarCarrito()
+    3. Escucha btn-confirmar-reserva → confirmarReserva(event)
+    NO repetir esa lógica aquí.
+-->
+
+</body>
+
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Producto | MINIMARKET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="../css/buscador.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR ===================== -->
+        <!-- ===================== NAVBAR ===================== -->
+    <header class="fixed-top shadow-sm bg-white" id="mainHeader">
+        <!-- Top Row -->
+        <div class="container-fluid border-bottom py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <!-- Logo -->
+            <a class="navbar-brand custom-logo-link d-flex align-items-center" href="index.html" style="text-decoration:none;">
+                <div class="bg-primary text-white rounded p-1 me-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-shop fs-4"></i>
+                </div>
+                <span class="fw-bold fs-5 text-primary" style="letter-spacing:-0.5px;">MINIMARKET</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group d-none d-md-flex mx-2 shadow-sm" style="max-width: 450px; flex:1;">
+                <input type="text" class="form-control bg-light border-0 py-2" placeholder="¿Qué estás buscando?" style="border-radius: 8px 0 0 8px; font-weight:500;">
+                <button class="btn btn-primary text-white px-3" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" style="border-radius: 0 8px 8px 0;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search Icon -->
+            <button class="btn btn-light d-md-none border-0 text-primary" data-bs-toggle="modal" data-bs-target="#searchModal">
+                 <i class="bi bi-search fs-4"></i>
+            </button>
+
+            <!-- Right Side User Actions -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Guest Menu -->
+                <div id="nav-guest" class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            Iniciar sesión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 12px;">
+                            <li><a class="dropdown-item fw-bold text-primary py-2" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-person-plus me-2 text-muted"></i> Registrarse</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Client Menu -->
+                <div id="nav-cliente" class="d-none d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div id="nav-avatar" class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" style="width:32px;height:32px;font-size:.9rem;"></div>
+                            <span id="nav-nombre" class="d-none d-lg-inline fw-bold"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 12px;">
+                            <li class="px-3 py-2 text-muted small border-bottom"><strong id="nav-nombre-full"></strong></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/perfil.html"><i class="bi bi-person-circle me-2"></i> Mi Perfil</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/pendientes.html"><i class="bi bi-clock me-2"></i> Mis Reservas</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/historial.html"><i class="bi bi-journal-text me-2"></i> Historial</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/compras.html"><i class="bi bi-bag me-2"></i> Compras</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger fw-bold py-2" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Cart Icon -->
+                <a href="cliente/reservas.html" class="text-primary position-relative fs-4 text-decoration-none bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="bi bi-cart3"></i>
+                    <span id="carrito-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm" style="display:none; font-size:0.65rem;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- ===================== MODAL BUSCADOR ===================== -->
+    <div class="modal fade custom-search-modal" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl custom-search-dialog-xl">
+            <div class="modal-content custom-search-content">
+                <div class="modal-body p-0">
+                    <div class="input-group custom-search-input-group border-0">
+                        <span class="input-group-text custom-search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control custom-search-input" id="searchInput"
+                            placeholder="Buscar productos..." aria-label="Buscar">
+                        <button type="button" class="btn custom-search-close" data-bs-dismiss="modal"><i
+                                class="bi bi-x-lg"></i></button>
+                    </div>
+                    <div id="searchResults" class="custom-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ===================== MODAL LOGIN (por si no está logueado) ===================== -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered custom-login-dialog">
+            <div class="modal-content custom-modal-content">
+                <button type="button" class="btn-close custom-close-button-top" data-bs-dismiss="modal"></button>
+                <div class="modal-body text-center pt-5 pb-4">
+                    <div class="mb-3">
+                        <span class="custom-modal-icon-group">
+                            <i class="bi bi-circle-fill custom-modal-icon-part1 me-1"></i>
+                            <i class="bi bi-triangle-fill custom-modal-icon-part2 me-1"></i>
+                            <i class="bi bi-square-fill custom-modal-icon-part3"></i>
+                        </span>
+                    </div>
+                    <h5 class="custom-modal-title fw-bold">¡Bienvenido!</h5>
+                    <p class="text-muted small mb-4">Inicia sesión para poder reservar.</p>
+                    <form id="form-login" onsubmit="login(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control custom-input py-2" id="input-usuario"
+                                placeholder="Usuario" required>
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-group">
+                                <input type="password" class="form-control custom-input py-2" id="input-contrasena"
+                                    placeholder="Contraseña" required>
+                                <span class="input-group-text custom-input-group-text"
+                                    onclick="togglePassword('input-contrasena', this)" style="cursor:pointer;"><i
+                                        class="bi bi-eye"></i></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn custom-btn-login w-100 py-2 mb-4">Ingresar</button>
+                    </form>
+                    <div class="small">
+                        ¿No tienes cuenta?
+                        <a href="registro.html" class="text-primary text-decoration-none fw-bold">Regístrate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <main class="container py-5 mt-5">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none"><i
+                            class="bi bi-shop me-1"></i>Catálogo</a></li>
+                <li class="breadcrumb-item active" id="breadcrumb-nombre">Cargando...</li>
+            </ol>
+        </nav>
+
+        <!-- SPINNER -->
+        <div id="spinner-detalle" class="text-center my-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="text-muted mt-2">Cargando producto...</p>
+        </div>
+
+        <!-- ERROR -->
+        <div id="error-detalle" class="alert alert-danger d-none text-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span id="error-msg">El producto no existe o no está disponible.</span>
+            <br><a href="index.html" class="btn btn-sm btn-outline-danger mt-2"><i class="bi bi-arrow-left me-1"></i>
+                Volver al catálogo</a>
+        </div>
+
+        <!-- DETALLE DEL PRODUCTO -->
+        <div id="contenido-detalle" class="d-none">
+            <h2 class="fw-bold text-center mb-4" id="nombre-producto"></h2>
+
+            <div class="row g-5">
+
+                <!-- Imagen con zoom -->
+                <div class="col-md-5">
+                    <div class="zoom-container rounded shadow-sm">
+                        <img id="img-producto" src="" alt="Imagen del producto" class="zoom-img rounded"
+                            onerror="this.onerror=null;this.src='../img/placeholder_prod.png';">
+                    </div>
+                    <small class="text-muted mt-2 d-block text-center">
+                        <i class="bi bi-zoom-in me-1"></i>Pasa el mouse sobre la imagen para hacer zoom.
+                    </small>
+                </div>
+
+                <!-- Información del producto -->
+                <div class="col-md-7">
+                    <h3 class="mb-3 text-primary"><i class="bi bi-info-circle me-2"></i>Detalles del Producto</h3>
+                    <p class="lead">Unidad de Medida: <strong id="unidad-medida"></strong></p>
+                    <hr>
+
+                    <h3 class="mt-4 mb-3 text-success"><i class="bi bi-box-seam me-2"></i>Información de Lote</h3>
+
+                    <!-- Con lote disponible -->
+                    <div id="info-lote" class="d-none">
+                        <div class="row row-cols-md-2 g-3 detail-info">
+                            <div class="col">
+                                <h5>Presentación:</h5>
+                                <p class="lead" id="lote-presentacion"></p>
+                            </div>
+                            <div class="col">
+                                <h5>Cant. por Presentación:</h5>
+                                <p class="lead" id="lote-cantidad"></p>
+                            </div>
+                            <div class="col">
+                                <h5>Precio Unitario:</h5>
+                                <p class="lead text-danger fw-bold" id="lote-precio-unitario"></p>
+                            </div>
+                            <div class="col">
+                                <h5>Precio por Presentación:</h5>
+                                <p class="lead text-danger fw-bold" id="lote-precio-presentacion"></p>
+                            </div>
+                            <div class="col">
+                                <h5>Fecha de Ingreso:</h5>
+                                <p class="lead" id="lote-fecha-ingreso"></p>
+                            </div>
+                            <div class="col">
+                                <h5>Fecha de Vencimiento:</h5>
+                                <p class="lead" id="lote-fecha-vencimiento"></p>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="d-grid mt-4" id="btn-reservar-wrapper">
+                            <!-- Se llena por JS según sesión -->
+                        </div>
+                    </div>
+
+                    <!-- Sin stock -->
+                    <div id="sin-lote" class="alert alert-warning d-none">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Agotado.</strong> Este producto está temporalmente sin stock en ningún lote activo.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <hr class="my-5">
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold text-uppercase"><i class="bi bi-shop me-2"></i>Minimarket</h6>
+                    <p class="text-muted small mb-0">Tu tienda de abarrotes, bebidas y productos de primera necesidad, siempre cerca de ti.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase small">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Catálogo</a></li>
+                        <li><a href="cliente/reservas.html" class="text-muted text-decoration-none">Mi Carrito</a></li>
+                        <li><a href="cliente/pendientes.html" class="text-muted text-decoration-none">Mis Reservas</a>
+                        </li>
+                        <li><a href="cliente/historial.html" class="text-muted text-decoration-none">Historial</a></li>
+                        <li><a href="cliente/compras.html" class="text-muted text-decoration-none">Mis Compras</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-uppercase small">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3">
+            <p class="text-muted small mb-0">Programación Avanzada | Minimarket © <span id="anio"></span></p>
+        </div>
+    </footer>
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/reservas.js"></script>
+    <script src="../js/buscador.js"></script>
+
+    <script>
+        // Año actual en footer
+        document.getElementById('anio').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // 1. Menú según sesión
+            const token = sessionStorage.getItem('api_token');
+            const rol = sessionStorage.getItem('rol') || '';
+            const nombre = sessionStorage.getItem('nombre_completo') || '';
+            const primer = nombre.split(' ')[0] || '';
+
+            if (token) {
+                document.getElementById('nav-guest').classList.add('d-none');
+                if (rol === 'cliente') {
+                    document.getElementById('nav-cliente').classList.remove('d-none');
+                    document.getElementById('nav-avatar').textContent = primer.charAt(0).toUpperCase();
+                    document.getElementById('nav-nombre').textContent = primer;
+                    document.getElementById('nav-nombre-full').textContent = nombre;
+                }
+            }
+            if (typeof actualizarContadorCarrito === 'function') {
+                actualizarContadorCarrito();
+            } else if (typeof renderCarrito === 'function') {
+                // Si tu función de actualizar está acoplada al render del carrito, 
+                // asegúrate de llamar a la que se encargue de leer el localStorage/sessionStorage.
+                renderCarrito();
+            }
+            // 2. Obtener ID del producto desde la URL
+            const params = new URLSearchParams(window.location.search);
+            //const idProducto = params.get('id');
+            // 🚀 LEER EL CASILLERO DE MEMORIA:
+            const idProducto = localStorage.getItem('producto_seleccionado_id');
+
+            // Control de seguridad: Si el usuario entró escribiendo la URL a la fuerza y no hay ID guardado
+            if (!idProducto) {
+                alert('No se seleccionó ningún producto válido.');
+                window.location.href = 'index.html'; // Lo mandamos al catálogo
+                return;
+            }
+
+            console.log("Cargando datos para el ID de producto de forma segura:", idProducto);
+            if (!idProducto || isNaN(idProducto)) {
+                mostrarError('ID de producto no válido.');
+                return;
+            }
+
+            // 3. Cargar datos del producto desde la API
+            try {
+                const res = await api.get(`/productos/${idProducto}`);
+                const prod = res.data;
+
+                if (!prod) {
+                    mostrarError('El producto no existe o no está disponible.');
+                    return;
+                }
+
+                // Llenar información básica
+                document.getElementById('nombre-producto').textContent = prod.nombre_prod;
+                document.getElementById('breadcrumb-nombre').textContent = prod.nombre_prod;
+                document.getElementById('unidad-medida').textContent = prod.unidad_medida || 'N/A';
+                document.title = `${prod.nombre_prod} | MINIMARKET`;
+
+                // Imagen
+                const imgEl = document.getElementById('img-producto');
+                imgEl.src = prod.imagen_prod
+                    ? `${UPLOADS_BASE}/productos/${prod.imagen_prod}`
+                    : `${UPLOADS_BASE}/../frontend/img/sin_imagen.png`;
+
+                // Lote
+                const lote = prod.lote || null;
+
+                if (lote) {
+                    document.getElementById('lote-presentacion').textContent = lote.presentacion || 'N/A';
+                    document.getElementById('lote-cantidad').textContent = lote.cantidad_por_presentacion || 'N/A';
+                    document.getElementById('lote-precio-unitario').textContent = lote.precio_unitario
+                        ? `Bs. ${parseFloat(lote.precio_unitario).toFixed(2)}` : 'N/A';
+                    document.getElementById('lote-precio-presentacion').textContent = lote.precio_por_presentacion
+                        ? `Bs. ${parseFloat(lote.precio_por_presentacion).toFixed(2)}` : 'N/A';
+                    document.getElementById('lote-fecha-ingreso').textContent = lote.fecha_ingreso_lote
+                        ? formatFecha(lote.fecha_ingreso_lote) : 'N/A';
+                    document.getElementById('lote-fecha-vencimiento').textContent = lote.fecha_vencimiento
+                        ? formatFecha(lote.fecha_vencimiento) : 'No aplica';
+
+                    document.getElementById('info-lote').classList.remove('d-none');
+
+                    // Botón reservar
+                    const btnWrapper = document.getElementById('btn-reservar-wrapper');
+                    if (token && rol === 'cliente') {
+                        const precio = parseFloat(lote.precio_unitario || 0);
+                        const idLote = parseInt(lote.id_lote || 0);
+                        const imagen = prod.imagen_prod || '';
+                        const nombre = (prod.nombre_prod || '').replace(/'/g, "\'");
+                        btnWrapper.innerHTML = `
+                    <button class="btn btn-primary btn-lg w-100"
+                        onclick="agregarAlCarrito(${prod.id_producto}, '${nombre}', ${precio}, ${idLote}, '${imagen}')">
+                        <i class="bi bi-cart-plus me-2"></i> Añadir al Carrito de Reservas
+                    </button>
+                    <a href="cliente/reservas.html" class="btn btn-outline-primary w-100 mt-2">
+                        <i class="bi bi-cart me-1"></i> Ver mi carrito
+                    </a>`;
+                    } else if (!token) {
+                        btnWrapper.innerHTML = `
+                    <button class="btn btn-warning btn-lg w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="bi bi-person-circle me-1"></i> Inicia sesión para Reservar
+                    </button>`;
+                    }
+                } else {
+                    document.getElementById('sin-lote').classList.remove('d-none');
+                }
+
+                // Mostrar contenido
+                document.getElementById('spinner-detalle').classList.add('d-none');
+                document.getElementById('contenido-detalle').classList.remove('d-none');
+
+            } catch (err) {
+                mostrarError(err.message || 'Error al cargar el producto.');
+            }
+        });
+
+        // Agregar producto a reservas
+
+        // Mostrar error y ocultar spinner
+        function mostrarError(msg) {
+            document.getElementById('spinner-detalle').classList.add('d-none');
+            document.getElementById('error-msg').textContent = msg;
+            document.getElementById('error-detalle').classList.remove('d-none');
+        }
+
+        // Formatear fecha YYYY-MM-DD → DD/MM/YYYY
+        function formatFecha(fecha) {
+            if (!fecha) return 'N/A';
+            const [y, m, d] = fecha.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        // Ver/ocultar contraseña
+        function togglePassword(fieldId, el) {
+            const input = document.getElementById(fieldId);
+            const icon = el.querySelector('i');
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            icon.classList.toggle('bi-eye', !isPass);
+            icon.classList.toggle('bi-eye-slash', isPass);
+        }
+    </script>
+</body>
+
+</html>

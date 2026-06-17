@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINIMARKET | Catálogo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="../css/buscador.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <!-- ===================== NAVBAR ===================== -->
+    <header class="fixed-top shadow-sm bg-white" id="mainHeader">
+        <!-- Top Row -->
+        <div
+            class="container-fluid border-bottom py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <!-- Logo -->
+            <a class="navbar-brand custom-logo-link d-flex align-items-center" href="index.html"
+                style="text-decoration:none;">
+                <div class="bg-primary text-white rounded p-1 me-2 d-flex align-items-center justify-content-center"
+                    style="width:40px; height:40px;">
+                    <i class="bi bi-shop fs-4"></i>
+                </div>
+                <span class="fw-bold fs-5 text-primary" style="letter-spacing:-0.5px;">MINIMARKET</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group d-none d-md-flex mx-2 shadow-sm" style="max-width: 450px; flex:1;">
+                <input type="text" class="form-control bg-light border-0 py-2" placeholder="¿Qué estás buscando?"
+                    style="border-radius: 8px 0 0 8px; font-weight:500;">
+                <button class="btn btn-primary text-white px-3" type="button" data-bs-toggle="modal"
+                    data-bs-target="#searchModal" style="border-radius: 0 8px 8px 0;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Search Icon -->
+            <button class="btn btn-light d-md-none border-0 text-primary" data-bs-toggle="modal"
+                data-bs-target="#searchModal">
+                <i class="bi bi-search fs-4"></i>
+            </button>
+
+            <!-- Right Side User Actions -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Guest Menu -->
+                <div id="nav-guest" class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center"
+                            href="#" role="button" data-bs-toggle="dropdown">
+                            Iniciar sesión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 12px;">
+                            <li><a class="dropdown-item fw-bold text-primary py-2" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-2"></i> Iniciar
+                                    Sesión</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#registerModal"><i class="bi bi-person-plus me-2 text-muted"></i>
+                                    Registrarse</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Client Menu -->
+                <div id="nav-cliente" class="d-none d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center"
+                            href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div id="nav-avatar"
+                                class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2"
+                                style="width:32px;height:32px;font-size:.9rem;"></div>
+                            <span id="nav-nombre" class="d-none d-lg-inline fw-bold"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 12px;">
+                            <li class="px-3 py-2 text-muted small border-bottom"><strong id="nav-nombre-full"></strong>
+                            </li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/perfil.html"><i
+                                        class="bi bi-person-circle me-2"></i> Mi Perfil</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/pendientes.html"><i
+                                        class="bi bi-clock me-2"></i> Mis Reservas</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/historial.html"><i
+                                        class="bi bi-journal-text me-2"></i> Historial</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="cliente/compras.html"><i
+                                        class="bi bi-bag me-2"></i> Compras</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item text-danger fw-bold py-2" href="#" onclick="logout()"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="cliente/reservas.html"
+                    class="text-primary position-relative fs-4 text-decoration-none bg-light rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 45px; height: 45px;">
+                    <i class="bi bi-cart3"></i>
+                    <span id="carrito-count"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm"
+                        style="display:none; font-size:0.65rem;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== MODAL BUSCADOR ===================== -->
+    <div class="modal fade custom-search-modal" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl custom-search-dialog-xl">
+            <div class="modal-content custom-search-content">
+                <div class="modal-body p-0">
+                    <div class="input-group custom-search-input-group border-0">
+                        <span class="input-group-text custom-search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control custom-search-input" id="searchInput"
+                            placeholder="Buscar productos..." aria-label="Buscar">
+                        <button type="button" class="btn custom-search-close" data-bs-dismiss="modal"><i
+                                class="bi bi-x-lg"></i></button>
+                    </div>
+                    <div id="searchResults" class="custom-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL LOGIN ===================== -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered custom-login-dialog">
+            <div class="modal-content custom-modal-content">
+                <button type="button" class="btn-close custom-close-button-top" data-bs-dismiss="modal"></button>
+                <div class="modal-body text-center pt-5 pb-4">
+                    <div class="mb-3">
+                        <span class="custom-modal-icon-group">
+                            <i class="bi bi-circle-fill custom-modal-icon-part1 me-1"></i>
+                            <i class="bi bi-triangle-fill custom-modal-icon-part2 me-1"></i>
+                            <i class="bi bi-square-fill custom-modal-icon-part3"></i>
+                        </span>
+                    </div>
+                    <h5 class="custom-modal-title fw-bold">¡Bienvenido!</h5>
+                    <p class="text-muted small mb-4">Inicia sesión en tu cuenta y comienza la aventura.</p>
+                    <form id="form-login" onsubmit="login(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control custom-input py-2" id="input-usuario"
+                                placeholder="Nombre de usuario" required>
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-group">
+                                <input type="password" class="form-control custom-input py-2" id="input-contrasena"
+                                    placeholder="Contraseña" required>
+                                <span class="input-group-text custom-input-group-text"
+                                    onclick="togglePassword('input-contrasena', this)"><i class="bi bi-eye"></i></span>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="btn custom-btn-login custom-btn-primary w-100 py-2 mb-4">Ingresar</button>
+                    </form>
+                    <div class="small">
+                        ¿Eres nuevo?
+                        <a href="#" class="text-primary text-decoration-none fw-bold" data-bs-toggle="modal"
+                            data-bs-target="#registerModal" data-bs-dismiss="modal">Crear una cuenta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL REGISTRO ===================== -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title custom-modal-title">Registro de Cliente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-2">
+                    <p class="text-muted text-center">Crea tu cuenta para reservar y comprar.</p>
+                    <form id="form-registro" onsubmit="registro(event)">
+                        <h6 class="text-primary mt-3"><i class="bi bi-person-badge"></i> Datos de Cuenta</h6>
+                        <div class="mb-3">
+                            <input type="text" class="form-control custom-input" id="reg-usuario"
+                                placeholder="Nombre de Usuario" required>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <input type="password" class="form-control custom-input" id="reg-password"
+                                    placeholder="Contraseña" required>
+                                <span class="input-group-text custom-input-group-text"
+                                    onclick="togglePassword('reg-password', this)"><i class="bi bi-eye"></i></span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-group">
+                                <input type="password" class="form-control custom-input" id="reg-confirm-password"
+                                    placeholder="Repetir Contraseña" required>
+                                <span class="input-group-text custom-input-group-text"
+                                    onclick="togglePassword('reg-confirm-password', this)"><i
+                                        class="bi bi-eye"></i></span>
+                            </div>
+                            <div id="passwordMatchFeedback" class="invalid-feedback d-block"></div>
+                        </div>
+                        <h6 class="text-primary mt-4"><i class="bi bi-person-vcard"></i> Datos Personales</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control custom-input" id="reg-ci" placeholder="CI/NIT"
+                                    required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control custom-input" id="reg-email"
+                                    placeholder="Correo Electrónico" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <input type="text" class="form-control custom-input" id="reg-nombre"
+                                    placeholder="Nombre" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <input type="text" class="form-control custom-input" id="reg-paterno"
+                                    placeholder="Apellido Paterno" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <input type="text" class="form-control custom-input" id="reg-materno"
+                                    placeholder="Apellido Materno">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <input type="tel" class="form-control custom-input" id="reg-telefono" placeholder="Teléfono"
+                                required>
+                        </div>
+                        <button type="submit" class="btn custom-btn-register w-100 py-2">Registrar Cuenta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <div class="container my-5 pt-5">
+
+        <!-- CARRUSEL DESTACADOS -->
+        <div id="carrusel-wrapper" class="container-fluid bg-white py-4 my-4 shadow-sm border-top border-bottom d-none">
+            <div class="container position-relative">
+                <h4 class="mb-3 fw-bold text-dark">Las mejores selecciones para ti</h4>
+                <div id="carruselDestacados" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-inner" id="carrusel-inner"></div>
+                    <button class="carousel-control-prev custom-roller-control" type="button"
+                        data-bs-target="#carruselDestacados" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+                    </button>
+                    <button class="carousel-control-next custom-roller-control" type="button"
+                        data-bs-target="#carruselDestacados" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TÍTULO Y FILTRO -->
+        <h2 class="text-center mb-4 mt-5">MIRA TODO NUESTRO PRODUCTOS DISPONIBLES</h2>
+        <p class="text-center text-muted lead">Todos los productos que buscas.</p>
+
+        <div class="row mb-5 justify-content-center">
+            <div class="col-12 col-md-8">
+                <div class="input-group shadow-sm">
+                    <label class="input-group-text bg-primary text-white border-primary" for="categoryFilter">
+                        <i class="bi bi-filter-circle-fill"></i>&nbsp; Filtrar por:
+                    </label>
+                    <select class="form-select py-2 fw-bold text-secondary" id="categoryFilter">
+                        <option value="all" selected>Todas las Categorías</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPINNER DE CARGA -->
+        <div id="spinner-productos" class="text-center my-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="text-muted mt-2">Cargando productos...</p>
+        </div>
+
+        <!-- GRILLA DE PRODUCTOS -->
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-4" id="products_grid"></div>
+
+        <div id="no-results-message" class="alert alert-info text-center d-none mt-4">
+            No hay productos en esta categoría.
+        </div>
+        <div id="sin-stock-message" class="alert alert-warning text-center d-none mt-4">
+            Actualmente no hay productos con stock disponible.
+        </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold text-uppercase"><i class="bi bi-shop me-2"></i>Minimarket</h6>
+                    <p class="text-muted small mb-0">Tu tienda de abarrotes, bebidas y productos de primera necesidad,
+                        siempre cerca de ti.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase small">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Catálogo</a></li>
+                        <li><a href="cliente/reservas.html" class="text-muted text-decoration-none">Mi Carrito</a></li>
+                        <li><a href="cliente/pendientes.html" class="text-muted text-decoration-none">Mis Reservas</a>
+                        </li>
+                        <li><a href="cliente/historial.html" class="text-muted text-decoration-none">Historial</a></li>
+                        <li><a href="cliente/compras.html" class="text-muted text-decoration-none">Mis Compras</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-uppercase small">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3">
+            <p class="text-muted small mb-0">Programación Avanzada | Minimarket © 2026<span id="anio"></span></p>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/buscador.js"></script>
+    <script src="../js/productos.js"></script>
+    <script src="../js/reservas.js"></script>
+
+    <script>
+        // ================================================================
+        // LÓGICA DE LA PÁGINA index.html
+        // ================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // 1. Mostrar menú según sesión
+            const rol = sessionStorage.getItem('rol') || '';
+            const nombre = sessionStorage.getItem('nombre_completo') || '';
+            const primer = nombre.split(' ')[0] || '';
+
+            if (sessionStorage.getItem('api_token')) {
+                document.getElementById('nav-guest').classList.add('d-none');
+                if (rol === 'cliente') {
+                    document.getElementById('nav-cliente').classList.remove('d-none');
+                    document.getElementById('nav-avatar').textContent = primer.charAt(0).toUpperCase();
+                    document.getElementById('nav-nombre').textContent = primer;
+                    document.getElementById('nav-nombre-full').textContent = nombre;
+                    if (typeof actualizarContadorCarrito === 'function') {
+                        actualizarContadorCarrito();
+                    } else if (typeof renderCarrito === 'function') {
+                        // Si tu función de actualizar está acoplada al render del carrito, 
+                        // asegúrate de llamar a la que se encargue de leer el localStorage/sessionStorage.
+                        renderCarrito();
+                    }
+                } else {
+                    // Admin/empleado → redirigir al dashboard
+                    window.location.href = 'admin/dashboard.html';
+                    return;
+                }
+            }
+
+            // 2. Cargar categorías para el select
+            try {
+                const resCat = await api.get('/categorias');
+                const select = document.getElementById('categoryFilter');
+                (resCat.data || []).forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id_categoria;
+                    opt.textContent = c.nombre_cat;
+                    select.appendChild(opt);
+                });
+            } catch (_) { }
+
+            // 3. Cargar productos
+            await cargarProductosCatalogo();
+        });
+
+        // Carga y renderiza productos en la grilla + carrusel
+        async function cargarProductosCatalogo() {
+            const grid = document.getElementById('products_grid');
+            const spinner = document.getElementById('spinner-productos');
+            const sinStock = document.getElementById('sin-stock-message');
+            const carruselWrapper = document.getElementById('carrusel-wrapper');
+            const carruselInner = document.getElementById('carrusel-inner');
+            const logueado = !!sessionStorage.getItem('api_token');
+
+            try {
+                const res = await api.get('/productos');
+                const todos = res.data || [];          // TODOS los productos sin filtrar
+                spinner.classList.add('d-none');
+
+                if (todos.length === 0) {
+                    sinStock.classList.remove('d-none');
+                    return;
+                }
+
+                // --- Carrusel: solo los que tienen stock (destacados) ---
+                const conStock = todos.filter(p => parseInt(p.Stock_total_prod) > 0);
+                if (conStock.length > 0) {
+                    const shuffled = [...conStock].sort(() => Math.random() - 0.5).slice(0, 12);
+                    const chunks = [];
+                    for (let i = 0; i < shuffled.length; i += 4) chunks.push(shuffled.slice(i, i + 4));
+
+                    chunks.forEach((grupo, idx) => {
+                        const item = document.createElement('div');
+                        item.className = `carousel-item ${idx === 0 ? 'active' : ''}`;
+                        item.innerHTML = `
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                ${grupo.map(p => `
+                <div class="col">
+                    <a href="javascript:void(0);" onclick="verDetalleCatalogo('${p.id_producto}')" class="text-decoration-none text-dark">
+                        <div class="card h-100 border-0 custom-roller-card">
+                            <div class="custom-roller-img-container">
+                                <img src="${UPLOADS_BASE}/productos/${p.imagen_prod || ''}"
+                                     class="img-fluid custom-roller-img"
+                                     alt="${p.nombre_prod}"
+                                     onerror="this.src='../img/placeholder_prod.png';">
+                            </div>
+                            <div class="card-body p-2 text-center">
+                                <p class="card-text small fw-bold mb-0 text-truncate">${p.nombre_prod}</p>
+                                <p class="text-danger fw-bold small mb-0">Bs. ${parseFloat(p.precio_minimo || 0).toFixed(2)}</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>`).join('')}
+            </div>`;
+                        carruselInner.appendChild(item);
+                    });
+                    carruselWrapper.classList.remove('d-none');
+                }
+
+                // --- Grilla: TODOS los productos (con y sin stock) ---
+                todos.forEach(p => {
+                    const hayStock = parseInt(p.Stock_total_prod) > 0;
+                    const precio = parseFloat(p.precio_minimo || 0).toFixed(2);
+                    const opacidad = hayStock ? '' : 'opacity-50';
+
+                    // Badge de disponibilidad
+                    const badgeStock = hayStock
+                        ? `<span class="badge bg-success mb-2">
+                       <i class="bi bi-check-circle me-1"></i>Disponible: ${p.Stock_total_prod} ${p.unidad_medida || ''}
+                   </span>`
+                        : `<span class="badge bg-secondary mb-2">
+                       <i class="bi bi-x-circle me-1"></i>Sin stock
+                   </span>`;
+
+                    // Botón de acción
+                    let btnAccion;
+                    if (!hayStock) {
+                        btnAccion = `<button class="btn btn-secondary w-100" disabled>
+                                 <i class="bi bi-slash-circle me-1"></i>No disponible
+                             </button>`;
+                    } else if (logueado) {
+                        // 🚀 MODIFICADO: Enlace del botón Reservar controlado por localStorage
+                        btnAccion = `<a href="javascript:void(0);" onclick="verDetalleCatalogo('${p.id_producto}')" class="btn btn-primary w-100">
+                                 <i class="bi bi-bookmark-plus me-1"></i>Reservar
+                             </a>`;
+                    } else {
+                        btnAccion = `<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                 <i class="bi bi-person-circle me-1"></i>Inicia para Reservar
+                             </button>`;
+                    }
+
+                    const col = document.createElement('div');
+                    col.className = 'col search-item';
+                    col.setAttribute('data-cat-id', p.id_categoria || '');
+                    col.innerHTML = `
+        <div class="card product-card h-100 shadow-sm border-0 ${opacidad}">
+            <div class="product-img-container">
+                <img src="${UPLOADS_BASE}/productos/${p.imagen_prod || ''}"
+                     class="card-img-top product-img"
+                     alt="${p.nombre_prod}"
+                     onerror="this.onerror=null;this.src='../img/placeholder_prod.png';">
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-subtitle mb-1 text-muted small text-uppercase fw-bold">${p.nombre_cat || 'General'}</h6>
+                <h5 class="card-title text-truncate fw-bold">${p.nombre_prod}</h5>
+                <div class="mt-auto pt-2 border-top">
+                    <p class="card-price fw-bolder mb-1 fs-4 text-primary">
+                        ${hayStock ? `Bs. ${precio}` : '<span class="text-muted fs-6">Precio no disponible</span>'}
+                    </p>
+                    ${badgeStock}
+                    ${btnAccion}
+                </div>
+            </div>
+        </div>`;
+                    grid.appendChild(col);
+                });
+
+            } catch (err) {
+                spinner.classList.add('d-none');
+                grid.innerHTML = `<div class="col-12"><div class="alert alert-danger text-center">Error al cargar productos: ${err.message}</div></div>`;
+            }
+        }
+
+        // 🚀 FUNCIÓN COMPLEMENTARIA GLOBAL (Puedes colocarla justo debajo de la función anterior)
+        window.verDetalleCatalogo = function (idProducto) {
+            // 1. Guardamos el ID de forma limpia
+            localStorage.setItem('producto_seleccionado_id', idProducto);
+
+            // 2. Redirigimos al archivo HTML plano sin añadir parámetros visuales (?id=)
+            window.location.href = 'detalle_producto.html';
+        };
+
+        // Filtro por categoría
+        document.getElementById('categoryFilter')?.addEventListener('change', function () {
+            const sel = this.value;
+            const items = document.querySelectorAll('.search-item');
+            const msg = document.getElementById('no-results-message');
+            let visible = 0;
+            items.forEach(item => {
+                const match = sel === 'all' || item.getAttribute('data-cat-id') === sel;
+                item.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            msg.classList.toggle('d-none', visible > 0);
+        });
+
+        // Ver/ocultar contraseña
+        function togglePassword(fieldId, el) {
+            const input = document.getElementById(fieldId);
+            const icon = el.querySelector('i');
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            icon.classList.toggle('bi-eye', !isPass);
+            icon.classList.toggle('bi-eye-slash', isPass);
+        }
+    </script>
+</body>
+
+</html>

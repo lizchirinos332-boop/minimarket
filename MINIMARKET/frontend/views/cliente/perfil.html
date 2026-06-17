@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | Minimarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/custom.css">
+    <link rel="stylesheet" href="../../css/buscador.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- ===== NAVBAR CLIENTE ===== -->
+        <!-- ===================== NAVBAR ===================== -->
+    <header class="fixed-top shadow-sm bg-white" id="mainHeader">
+        <!-- Top Row -->
+        <div class="container-fluid border-bottom py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <!-- Logo -->
+            <a class="navbar-brand custom-logo-link d-flex align-items-center" href="../index.html" style="text-decoration:none;">
+                <div class="bg-primary text-white rounded p-1 me-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-shop fs-4"></i>
+                </div>
+                <span class="fw-bold fs-5 text-primary" style="letter-spacing:-0.5px;">MINIMARKET</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group d-none d-md-flex mx-2 shadow-sm" style="max-width: 450px; flex:1;">
+                <input type="text" class="form-control bg-light border-0 py-2" placeholder="¿Qué estás buscando?" style="border-radius: 8px 0 0 8px; font-weight:500;">
+                <button class="btn btn-primary text-white px-3" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" style="border-radius: 0 8px 8px 0;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search Icon -->
+            <button class="btn btn-light d-md-none border-0 text-primary" data-bs-toggle="modal" data-bs-target="#searchModal">
+                 <i class="bi bi-search fs-4"></i>
+            </button>
+
+            <!-- Right Side User Actions -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Guest Menu -->
+                <div id="nav-guest" class="d-none">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            Iniciar sesión
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 12px;">
+                            <li><a class="dropdown-item fw-bold text-primary py-2" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-person-plus me-2 text-muted"></i> Registrarse</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Client Menu -->
+                <div id="nav-cliente" class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <a class="text-dark text-decoration-none fw-bold dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div id="nav-avatar" class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2" style="width:32px;height:32px;font-size:.9rem;"></div>
+                            <span id="nav-nombre" class="d-none d-lg-inline fw-bold"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 12px;">
+                            <li class="px-3 py-2 text-muted small border-bottom"><strong id="nav-nombre-full"></strong></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="perfil.html"><i class="bi bi-person-circle me-2"></i> Mi Perfil</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="pendientes.html"><i class="bi bi-clock me-2"></i> Mis Reservas</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="historial.html"><i class="bi bi-journal-text me-2"></i> Historial</a></li>
+                            <li><a class="dropdown-item fw-bold text-secondary py-2" href="compras.html"><i class="bi bi-bag me-2"></i> Compras</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger fw-bold py-2" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Cart Icon -->
+                <a href="reservas.html" class="text-primary position-relative fs-4 text-decoration-none bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="bi bi-cart3"></i>
+                    <span id="carrito-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm" style="display:none; font-size:0.65rem;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- ===================== MODAL BUSCADOR ===================== -->
+    <div class="modal fade custom-search-modal" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl custom-search-dialog-xl">
+            <div class="modal-content custom-search-content">
+                <div class="modal-body p-0">
+                    <div class="input-group custom-search-input-group border-0">
+                        <span class="input-group-text custom-search-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control custom-search-input" id="searchInput"
+                            placeholder="Buscar productos..." aria-label="Buscar">
+                        <button type="button" class="btn custom-search-close" data-bs-dismiss="modal"><i
+                                class="bi bi-x-lg"></i></button>
+                    </div>
+                    <div id="searchResults" class="custom-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main class="container custom-main-content pb-5">
+
+        <div id="alert-container"></div>
+
+        <h2 class="fw-bold text-primary mb-1">
+            <i class="bi bi-person-gear me-2"></i>Mi Perfil
+        </h2>
+        <p class="text-muted mb-4">Actualiza tus datos personales y contraseña de acceso.</p>
+
+        <div class="row g-4">
+
+            <!-- ===== Datos personales ===== -->
+            <div class="col-lg-7">
+                <div class="card card-resumen">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-person-vcard me-2 text-primary"></i>Datos Personales
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="form-perfil" onsubmit="guardarPerfil(event)" novalidate>
+
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Nombre <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control custom-input" id="p-nombre" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Apellido Paterno <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control custom-input" id="p-paterno" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Apellido Materno</label>
+                                    <input type="text" class="form-control custom-input" id="p-materno">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Teléfono</label>
+                                    <input type="tel" class="form-control custom-input" id="p-telefono">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Correo Electrónico</label>
+                                    <input type="email" class="form-control custom-input" id="p-correo">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Ciudad</label>
+                                    <input type="text" class="form-control custom-input" id="p-ciudad">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Zona</label>
+                                    <input type="text" class="form-control custom-input" id="p-zona">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Calle</label>
+                                    <input type="text" class="form-control custom-input" id="p-calle">
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary px-4" id="btn-guardar-perfil">
+                                    <i class="bi bi-floppy-fill me-2"></i>Guardar Cambios
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Col derecha: usuario + contraseña ===== -->
+            <div class="col-lg-5 d-flex flex-column gap-4">
+
+                <!-- Card: info de cuenta -->
+                <div class="card card-resumen">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-person-badge me-2 text-secondary"></i>Información de Cuenta
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span class="fw-bold">Usuario:</span>
+                                <span id="info-usuario" class="text-muted">—</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span class="fw-bold">Rol:</span>
+                                <span class="badge bg-primary rounded-pill" id="info-rol">—</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span class="fw-bold">CI:</span>
+                                <span id="info-ci" class="text-muted">—</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card: cambio de contraseña -->
+                <div class="card card-resumen">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-shield-lock me-2 text-warning"></i>Cambiar Contraseña
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="form-password" onsubmit="cambiarPassword(event)" novalidate>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Contraseña Actual <span
+                                        class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <input type="password" class="form-control custom-input pe-5" id="p-pass-actual"
+                                        required>
+                                    <button type="button"
+                                        class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-3"
+                                        onclick="togglePassword('p-pass-actual', this)" tabindex="-1"
+                                        style="z-index:5;">
+                                        <i class="bi bi-eye text-muted"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Nueva Contraseña <span
+                                        class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <input type="password" class="form-control custom-input pe-5" id="p-pass-nueva"
+                                        required>
+                                    <button type="button"
+                                        class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-3"
+                                        onclick="togglePassword('p-pass-nueva', this)" tabindex="-1" style="z-index:5;">
+                                        <i class="bi bi-eye text-muted"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Repetir Nueva Contraseña <span
+                                        class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <input type="password" class="form-control custom-input pe-5" id="p-pass-repetir"
+                                        required>
+                                    <button type="button"
+                                        class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-3"
+                                        onclick="togglePassword('p-pass-repetir', this)" tabindex="-1"
+                                        style="z-index:5;">
+                                        <i class="bi bi-eye text-muted"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning fw-bold w-100" id="btn-cambiar-pass">
+                                <i class="bi bi-lock-fill me-2"></i>Actualizar Contraseña
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold text-uppercase"><i class="bi bi-shop me-2"></i>Minimarket</h6>
+                    <p class="text-muted small mb-0">Tu tienda de abarrotes, bebidas y productos de primera necesidad, siempre cerca de ti.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase small">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li><a href="../index.html" class="text-muted text-decoration-none">Catálogo</a></li>
+                        <li><a href="reservas.html" class="text-muted text-decoration-none">Mi Carrito</a></li>
+                        <li><a href="pendientes.html" class="text-muted text-decoration-none">Mis Reservas</a>
+                        </li>
+                        <li><a href="historial.html" class="text-muted text-decoration-none">Historial</a></li>
+                        <li><a href="compras.html" class="text-muted text-decoration-none">Mis Compras</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-uppercase small">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3">
+            <p class="text-muted small mb-0">Programación Avanzada | Minimarket © 2026<span id="anio"></span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/buscador.js"></script>
+    <script>
+        // Migrado de: public/actualizar_perfil.php (formulario) + api /perfil
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('api_token');
+            const rol = (sessionStorage.getItem('rol') || '').toLowerCase();
+            if (!token || rol !== 'cliente') {
+                window.location.href = '../login.html'; return;
+            }
+            const nombre = sessionStorage.getItem('nombre_completo') || '';
+            document.getElementById('nav-avatar').textContent = nombre.charAt(0).toUpperCase();
+            document.getElementById('nav-nombre').textContent = nombre.split(' ')[0];
+            document.getElementById('nav-nombre-full').textContent = nombre;
+
+            cargarPerfil();
+        });
+
+        // ----------------------------------------------------------
+        // CARGAR DATOS DEL PERFIL → GET /perfil
+        // ----------------------------------------------------------
+        async function cargarPerfil() {
+            try {
+                const res = await api.get('/perfil');
+                const p = res.data;
+
+                // Datos personales en el formulario
+                document.getElementById('p-nombre').value = p.nombre || '';
+                document.getElementById('p-paterno').value = p.paterno || '';
+                document.getElementById('p-materno').value = p.materno || '';
+                document.getElementById('p-telefono').value = p.telefono || '';
+                document.getElementById('p-correo').value = p.correo || '';
+                document.getElementById('p-ciudad').value = p.ciudad || '';
+                document.getElementById('p-zona').value = p.zona || '';
+                document.getElementById('p-calle').value = p.calle || '';
+
+                // Info de cuenta (solo lectura)
+                document.getElementById('info-usuario').textContent = p.nombre_usuario || '—';
+                document.getElementById('info-rol').textContent = sessionStorage.getItem('rol') || '—';
+                document.getElementById('info-ci').textContent = p.ci || '—';
+
+            } catch (err) {
+                mostrarAlerta('No se pudo cargar el perfil: ' + err.message, 'danger');
+            }
+        }
+
+        // ----------------------------------------------------------
+        // GUARDAR PERFIL → PUT /perfil
+        // ----------------------------------------------------------
+        async function guardarPerfil(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btn-guardar-perfil');
+
+            const nombre = document.getElementById('p-nombre').value.trim();
+            const paterno = document.getElementById('p-paterno').value.trim();
+            if (!nombre || !paterno) {
+                mostrarAlerta('Nombre y apellido paterno son obligatorios.', 'warning');
+                return;
+            }
+
+            btnLoading(btn, 'Guardando...');
+            try {
+                await api.put('/perfil', {
+                    nombre,
+                    paterno,
+                    materno: document.getElementById('p-materno').value.trim(),
+                    telefono: document.getElementById('p-telefono').value.trim(),
+                    correo: document.getElementById('p-correo').value.trim(),
+                    ciudad: document.getElementById('p-ciudad').value.trim(),
+                    zona: document.getElementById('p-zona').value.trim(),
+                    calle: document.getElementById('p-calle').value.trim(),
+                });
+                mostrarAlerta('✅ Datos personales actualizados correctamente.', 'success');
+                btnReset(btn);
+            } catch (err) {
+                manejarError(err, btn);
+            }
+        }
+
+        // ----------------------------------------------------------
+        // CAMBIAR CONTRASEÑA → PUT /perfil/password
+        // ----------------------------------------------------------
+        async function cambiarPassword(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btn-cambiar-pass');
+
+            const passActual = document.getElementById('p-pass-actual').value;
+            const passNueva = document.getElementById('p-pass-nueva').value;
+            const passRepetir = document.getElementById('p-pass-repetir').value;
+
+            if (!passActual || !passNueva || !passRepetir) {
+                mostrarAlerta('Todos los campos de contraseña son obligatorios.', 'warning');
+                return;
+            }
+            if (passNueva.length < 6) {
+                mostrarAlerta('La nueva contraseña debe tener al menos 6 caracteres.', 'warning');
+                return;
+            }
+            if (passNueva !== passRepetir) {
+                mostrarAlerta('Las nuevas contraseñas no coinciden.', 'danger');
+                return;
+            }
+
+            btnLoading(btn, 'Actualizando...');
+            try {
+                await api.put('/perfil/password', {
+                    pass_actual: passActual,
+                    pass_nueva: passNueva,
+                    pass_repetir: passRepetir,
+                });
+                mostrarAlerta('✅ Contraseña actualizada correctamente.', 'success');
+                document.getElementById('form-password').reset();
+                btnReset(btn);
+            } catch (err) {
+                manejarError(err, btn);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
